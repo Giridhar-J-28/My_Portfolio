@@ -35,6 +35,14 @@ const projectsData = [
     gradient: 'linear-gradient(135deg, rgba(59,130,246,0.2) 0%, rgba(6,182,212,0.2) 100%)',
   },
   {
+    title: 'Byte Bistro RAG',
+    category: 'AI & ML',
+    tags: ['Python', 'RAG', 'Ollama', 'NumPy', 'LLM'],
+    description: 'A Retrieval-Augmented Generation system built from scratch in Python that answers questions about a fictional cafe\'s employee handbook. The handbook is split into paragraph chunks, embedded with nomic-embed-text, and matched to questions using cosine similarity before being passed to a local qwen3 model to generate answers. Runs fully offline through Ollama, with no API keys or cloud services.',
+    github: 'https://github.com/Giridhar-J-28/Byte-Bistro-RAG',
+    gradient: 'linear-gradient(135deg, rgba(244,63,94,0.2) 0%, rgba(239,68,68,0.2) 100%)',
+  },
+  {
     title: 'Python Local HTTP Server',
     category: 'Backend / Networking',
     tags: ['Python 3', 'HTTP', 'CasaOS', 'Networking'],
