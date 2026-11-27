@@ -1,0 +1,163 @@
+// github is optional (omit it when the code is not public); stats are facts from each project's own results; never add estimated numbers
+export const projectsData = [
+  {
+    title: 'Safekeep',
+    category: 'AI & ML',
+    tags: [
+      'Python',
+      'React',
+      'Node.js',
+      'OCR',
+      'NLP'
+    ],
+    description: 'A digital document repository where users can upload PDFs or images such as bills or government notices. The system extracts text, identifies document type, translates it, and generates a concise summary.',
+    github: 'https://github.com/Giridhar-J-28/SafeKeep.git',
+    stats: [
+      {
+        label: 'Status',
+        value: 'Complete'
+      },
+      {
+        label: 'Input',
+        value: 'OCR'
+      },
+      {
+        label: 'Output',
+        value: 'Summary'
+      }
+    ]
+  },
+  {
+    title: 'Recommendation System',
+    category: 'AI & ML',
+    tags: [
+      'Python',
+      'scikit-learn',
+      'Pandas',
+      'NumPy',
+      'NLP'
+    ],
+    description: 'A machine learning-based recommendation engine that suggests movies using content-based filtering. Includes data preprocessing, feature extraction, and similarity modeling to generate personalized recommendations from real-world datasets.',
+    github: 'https://github.com/Giridhar-J-28/Movie-Recommendation-System-',
+    stats: [
+      {
+        label: 'Filtering',
+        value: 'Content'
+      },
+      {
+        label: 'Domain',
+        value: 'Movies'
+      },
+      {
+        label: 'Library',
+        value: 'sklearn'
+      }
+    ]
+  },
+  {
+    title: 'Rice Type Classification',
+    category: 'AI & ML',
+    tags: [
+      'Python',
+      'PyTorch',
+      'scikit-learn',
+      'Pandas',
+      'Matplotlib'
+    ],
+    description: 'A binary classifier built in PyTorch that predicts the variety of a rice grain from 10 shape measurements across 18,000+ samples. Includes data cleaning, feature normalisation, a train/validation/test split, a custom Dataset and DataLoader pipeline, and a compact neural network trained with BCE loss and Adam, achieving 98.75% test accuracy.',
+    github: 'https://github.com/Giridhar-J-28/Rice-Classification-using-PyTorch',
+    stats: [
+      {
+        label: 'Test acc.',
+        value: '98.75%'
+      },
+      {
+        label: 'Samples',
+        value: '18,000+'
+      },
+      {
+        label: 'Features',
+        value: '10'
+      }
+    ]
+  },
+  {
+    title: 'Animal Face Classification',
+    category: 'AI & ML',
+    tags: [
+      'Python',
+      'PyTorch',
+      'CNN',
+      'scikit-learn',
+      'Matplotlib'
+    ],
+    description: 'An image classifier built in PyTorch that sorts animal face photos from the AFHQ dataset into cat, dog or wild. Includes an end-to-end pipeline with image loading, label encoding, resizing to 128×128, a custom Dataset and DataLoader, and a three-block CNN trained with cross-entropy loss and Adam on Apple Silicon (MPS), achieving 94.6% test accuracy.',
+    github: 'https://github.com/Giridhar-J-28/Animal-Image-Classification-using-PyTorch',
+    stats: [
+      {
+        label: 'Test acc.',
+        value: '94.6%'
+      },
+      {
+        label: 'Classes',
+        value: '3'
+      },
+      {
+        label: 'Input',
+        value: '128×128'
+      }
+    ]
+  },
+  {
+    title: 'Byte Bistro RAG',
+    category: 'AI & ML',
+    tags: [
+      'Python',
+      'RAG',
+      'Ollama',
+      'NumPy',
+      'LLM'
+    ],
+    description: 'A Retrieval-Augmented Generation system built from scratch in Python that answers questions about a fictional cafe\'s employee handbook. The handbook is split into paragraph chunks, embedded with nomic-embed-text, and matched to questions using cosine similarity before being passed to a local qwen3 model to generate answers. Runs fully offline through Ollama, with no API keys or cloud services.',
+    github: 'https://github.com/Giridhar-J-28/Byte-Bistro-RAG',
+    stats: [
+      {
+        label: 'Runs',
+        value: 'Offline'
+      },
+      {
+        label: 'LLM',
+        value: 'qwen3'
+      },
+      {
+        label: 'Embedder',
+        value: 'nomic'
+      }
+    ]
+  },
+  {
+    title: 'Ubuntu Home Server',
+    category: 'Backend / Networking',
+    tags: [
+      'Ubuntu',
+      'CasaOS',
+      'Docker',
+      'Networking'
+    ],
+    description: 'A locally hosted Ubuntu server running CasaOS, with services deployed in Docker containers for isolation. It serves static files like HTML, CSS, JavaScript and images on port 3000, and CasaOS provides an easy interface to manage it and reach the portfolio over the local network.',
+    stats: [
+      {
+        label: 'Port',
+        value: '3000'
+      },
+      {
+        label: 'OS',
+        value: 'Ubuntu'
+      },
+      {
+        label: 'Runtime',
+        value: 'Docker'
+      }
+    ]
+  }
+];

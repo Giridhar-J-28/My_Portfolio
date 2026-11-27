@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+CLAUDE.md
+
+# Local-only files (not needed to build or run the site)
+.impeccable/
+PRODUCT.md
+DESIGN.md
+Giridhar J Cover Letter.pdf
+Screenshot*.png

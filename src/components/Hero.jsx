@@ -1,114 +1,64 @@
-import { useState, useEffect } from 'react';
-import { Mail, ArrowRight } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, InstagramIcon } from './BrandIcons';
+import { useRef } from 'react';
+import ContactButtons from './ContactButtons';
+import useScrollProgress from '../hooks/useScrollProgress';
+import CountUp from './CountUp';
+import Football from './Football';
+import { projectsData } from '../data/projects';
 
-const roles = ['AI/ML Engineer', 'Problem Solver', 'Data-Driven Developer'];
+const score = [
+  { value: String(projectsData.length), label: 'Projects built' },
+  { value: '98.75%', label: 'Best test accuracy' },
+  { value: 'MSc', label: 'AI, University of Leeds' },
+];
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [currentText, setCurrentText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const fullText = roles[roleIndex];
-    const speed = isDeleting ? 45 : 100;
-    let timer;
-
-    if (!isDeleting && currentText === fullText) {
-      timer = setTimeout(() => setIsDeleting(true), 1600);
-    } else if (isDeleting && currentText === '') {
-      setIsDeleting(false);
-      setRoleIndex((p) => (p + 1) % roles.length);
-    } else {
-      timer = setTimeout(() => {
-        setCurrentText((p) => isDeleting ? p.slice(0, -1) : fullText.slice(0, p.length + 1));
-      }, speed);
-    }
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, roleIndex]);
+  const ref = useRef(null);
+  // camera pulls back from the pitch over the first screen of scrolling
+  useScrollProgress(ref, (r, vh) => window.scrollY / (vh * 0.9));
 
   return (
-    <section id="home" className="hero">
-      {/* Decorative orbs */}
-      <div className="orb" style={{ width: 340, height: 340, background: 'var(--accent-1)', opacity: 0.07, top: '10%', left: '-5%' }} />
-      <div className="orb" style={{ width: 280, height: 280, background: 'var(--accent-2)', opacity: 0.07, bottom: '15%', right: '-3%' }} />
-
+    <section id="home" ref={ref} className="hero">
       <div className="container">
-        <div className="hero-grid">
-          {/* ── Left column ── */}
-          <div className="fade-up">
-            <h1 className="hero-h1">
-              Hi, I'm <span className="gradient-text">Giridhar Jambunathan</span>
-            </h1>
-
-            <p className="hero-subtitle">
-              I'm a &nbsp;<span className="typewriter">{currentText}<span className="cursor-blink" /></span>
-            </p>
-
-            <p className="hero-description">
-              Aspiring AI/ML Engineer with expertise in machine learning, data analytics, and software development, focused on designing scalable intelligent applications and innovative AI solutions.
-            </p>
-
-            <div className="hero-actions">
-              <a href="#projects" className="btn-primary">
-                View My Work <ArrowRight size={16} />
-              </a>
+        <div className="pitch">
+          <div className="hero-main">
+            <div>
+              <h1 className="hero-name">
+                <span className="hero-line"><span>Giridhar</span></span>
+                <span className="hero-line"><span>Jambunathan</span></span>
+              </h1>
+              <p className="hero-role">
+                AI/ML engineer. MSc Advanced Computer Science (Artificial Intelligence), University of Leeds.
+              </p>
             </div>
 
-            <div className="hero-socials">
-              <span className="hero-socials-label">Follow Me:</span>
-              <div className="social-icons">
-                {[
-                  { icon: <GithubIcon size={18} />, url: 'https://github.com/Giridhar-J-28', label: 'GitHub' },
-                  { icon: <InstagramIcon size={18} />, url: 'https://instagram.com/_.giridhar', label: 'Instagram' },
-                  { icon: <LinkedinIcon size={18} />, url: 'https://www.linkedin.com/in/giridhar-jambunathan-2176b637b/', label: 'LinkedIn' },
-                  { icon: <Mail size={18} />, url: 'https://mail.google.com/mail/?view=cm&fs=1&to=giridharjambunathan28@gmail.com', label: 'Email' },
-                ].map(({ icon, url, label }) => (
-                  <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="social-icon-btn" aria-label={label}>
-                    {icon}
-                  </a>
-                ))}
-              </div>
-            </div>
+            <Football className="kickoff" />
+
+            <dl className="scoreboard">
+              {score.map(({ value, label }, i) => (
+                <div key={label} className="score-cell">
+                  <dt>{label}</dt>
+                  <dd><CountUp value={value} delay={450 + i * 120} /></dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          {/* ── Right column (hero card) ── */}
-          <div className="fade-up delay-2">
-            <div className="hero-card">
-              <div className="hero-card-glow-1" />
-              <div className="hero-card-glow-2" />
-
-              <div className="hero-card-top">
-                <div className="hero-avatar">GJ</div>
-                <div className="hero-status-badge">Active Codebase</div>
+          <aside className="contact-col" aria-labelledby="contact-col-title">
+            <h2 id="contact-col-title" className="contact-col-title">Looking for ML/AI internships and graduate roles in the UK</h2>
+            <ContactButtons className="contact-buttons-stack" />
+            <article className="me-card" aria-label="Player card: Giridhar Jambunathan">
+              <div className="me-top">
+                <span className="me-badge" aria-hidden="true">GJ</span>
+                <span className="me-pos">AI/ML engineer</span>
               </div>
-
-              <div className="hero-code-block">
-                <div className="code-topbar">
-                  <span className="code-dot code-dot-red" />
-                  <span className="code-dot code-dot-yellow" />
-                  <span className="code-dot code-dot-green" />
-                  <span className="code-filename">portfolio.jsx</span>
-                </div>
-                <div><span className="code-keyword">const </span><span className="code-var">giridhar</span><span className="code-line"> = &#123;</span></div>
-                <div className="code-indent"><span className="code-line">skills: [</span><span className="code-string">'Python'</span><span className="code-line">, </span><span className="code-string">'Js'</span><span className="code-line">, </span><span className="code-string">'ML'</span><span className="code-line">],</span></div>
-                <div className="code-indent"><span className="code-line">focus: </span><span className="code-string">'AI/ML Solutions'</span><span className="code-line">,</span></div>
-                <div className="code-indent"><span className="code-line">passionate: </span><span className="code-bool">true</span></div>
-                <div><span className="code-line">&#125;;</span></div>
-              </div>
-
-              <div className="hero-card-bottom">
-                <div>
-                  <div className="hero-card-name">Giridhar J.</div>
-                  <div className="hero-card-role">AI/ML & Developer</div>
-                </div>
-                <div className="hero-online">
-                  <span className="online-pulse" />
-                  <span className="online-dot" />
-                </div>
-              </div>
-            </div>
-          </div>
+              <h3 className="me-name">Giridhar J.</h3>
+              <dl className="me-stats">
+                <div><dt>Club</dt><dd>Leeds</dd></div>
+                <div><dt>Stack</dt><dd>PyTorch</dd></div>
+                <div><dt>Status</dt><dd>Open</dd></div>
+              </dl>
+            </article>
+          </aside>
         </div>
       </div>
     </section>

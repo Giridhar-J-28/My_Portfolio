@@ -1,5 +1,3 @@
-import { Briefcase, Calendar } from 'lucide-react';
-
 const experienceData = [
   {
     role: 'Marketing Joint Head',
@@ -31,54 +29,30 @@ export default function Timeline() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        {/* Section Header */}
-        <div className="section-header">
-          <div className="section-badge">
-            <Briefcase size={16} style={{ color: 'var(--accent-1)' }} />
-            My Timeline
-          </div>
-          <h2 className="section-title">
-            Co-Curricular <span className="gradient-text">Activities</span>
-          </h2>
-          <div className="section-divider" />
-        </div>
+        <header className="section-head">
+          <h2 className="section-title">Co-curricular roles</h2>
+          <p className="section-note">Student societies, Mumbai.</p>
+        </header>
 
-        {/* Timeline */}
-        <div className="experience-timeline">
-          {experienceData.map(({ role, company, location, period, description, bullets }) => (
-            <div key={role} className="exp-item">
-              {/* Dot node */}
-              <div className="exp-dot">
-                <span className="exp-dot-inner" />
-              </div>
-
-              {/* Card */}
-              <div className="exp-card">
-                <div className="exp-header">
-                  <div className="exp-period">
-                    <Calendar size={12} />
-                    {period}
-                  </div>
-                  <div className="exp-role">{role}</div>
-                  <div className="exp-company">
-                    {company}&nbsp;&bull;&nbsp;<span style={{ fontWeight: 400, fontSize: '0.78rem' }}>{location}</span>
-                  </div>
-                </div>
-
-                <p className="exp-desc">{description}</p>
-
-                <div className="exp-bullets">
-                  {bullets.map((b) => (
-                    <div key={b} className="exp-bullet">
-                      <span className="exp-bullet-arrow">›</span>
-                      <span>{b}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <table className="table roles-table">
+          <tbody>
+            {experienceData.map(({ role, company, location, period, description, bullets }) => (
+              <tr key={role}>
+                <td className="table-period">{period}</td>
+                <td>
+                  <strong className="role-name">{role}</strong>
+                  <span className="table-meta">{company} · {location}</span>
+                </td>
+                <td>
+                  <p className="role-desc">{description}</p>
+                  <ul className="role-bullets">
+                    {bullets.map((b) => <li key={b}>{b}</li>)}
+                  </ul>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   );
