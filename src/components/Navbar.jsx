@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Football from './Football';
 
 const navItems = [
@@ -38,17 +37,39 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  // Chalk marker: slides to the hovered link, then back to the current section.
+  const deskRef = useRef(null);
+  const moveMarker = useCallback((el) => {
+    const nav = deskRef.current;
+    if (!nav) return;
+    nav.style.setProperty('--mx', `${el ? el.offsetLeft : 0}px`);
+    nav.style.setProperty('--mw', `${el ? el.offsetWidth : 0}px`);
+    nav.classList.toggle('has-marker', Boolean(el));
+  }, []);
+  const toActive = useCallback(() => {
+    moveMarker(deskRef.current?.querySelector('a[aria-current]'));
+  }, [moveMarker]);
+
+  useEffect(() => {
+    toActive();
+    window.addEventListener('resize', toActive);
+    return () => window.removeEventListener('resize', toActive);
+  }, [activeSection, toActive]);
+
   const handleNav = (e, id) => {
     e.preventDefault();
     setMobileOpen(false);
     scrollToSection(id);
   };
 
-  const links = navItems.map(({ id, label }) => (
+  const links = (desktop) => navItems.map(({ id, label }, i) => (
     <a
       key={id}
       href={`#${id}`}
+      style={{ '--i': i }}
       onClick={(e) => handleNav(e, id)}
+      onMouseEnter={desktop ? (e) => moveMarker(e.currentTarget) : undefined}
+      onFocus={desktop ? (e) => moveMarker(e.currentTarget) : undefined}
       aria-current={activeSection === id ? 'true' : undefined}
     >
       {label}
@@ -59,11 +80,14 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#home" className="navbar-logo" onClick={(e) => handleNav(e, 'home')}>
-          <span className="navbar-mark" aria-hidden="true">GJ</span>
+          <Football className="navbar-mark" />
           Giridhar J
         </a>
 
-        <nav className="navbar-links" aria-label="Sections">{links}</nav>
+        <nav ref={deskRef} className="navbar-links" aria-label="Sections" onMouseLeave={toActive} onBlur={toActive}>
+          {links(true)}
+          <span className="nav-marker" aria-hidden="true" />
+        </nav>
 
         <button
           className="icon-btn mobile-menu-btn"
@@ -71,7 +95,7 @@ export default function Navbar() {
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          <span className="burger" aria-hidden="true"><span /><span /></span>
         </button>
       </div>
 
@@ -80,7 +104,9 @@ export default function Navbar() {
         <div className="nav-runner"><Football className="nav-ball" /></div>
       </div>
 
-      {mobileOpen && <nav className="mobile-menu" aria-label="Sections">{links}</nav>}
+      <nav className="mobile-menu" aria-label="Sections" data-open={mobileOpen} inert={!mobileOpen}>
+        {links(false)}
+      </nav>
     </header>
   );
 }

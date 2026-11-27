@@ -129,35 +129,66 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-decoration: none;
   letter-spacing: 0.01em;
 }
-.navbar-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 2px solid var(--white);
-  font-size: 1.1rem;
-}
-.navbar-links { display: flex; gap: 1.75rem; }
+.navbar-mark { width: 34px; height: 34px; flex: none; }
+.navbar-links { position: relative; display: flex; gap: 1.75rem; }
 .navbar-links a, .mobile-menu a {
   font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--chalk-2);
-  padding: 0.35rem 0;
-  border-bottom: 3px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.2s;
 }
-.navbar-links a:hover { color: var(--white); border-bottom: 3px double var(--white); }
-.navbar-links a[aria-current] { color: var(--white); border-bottom: 3px solid var(--white); }
+.navbar-links a { padding: 0.4rem 0; }
+.navbar-links a:hover, .navbar-links a:focus-visible, .navbar-links a[aria-current] { color: var(--white); }
+/* one chalk bar that slides between links */
+.nav-marker {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: var(--mw, 0);
+  height: 3px;
+  background: var(--white);
+  transform: translateX(var(--mx, 0));
+  opacity: 0;
+  pointer-events: none;
+}
+.navbar-links.has-marker .nav-marker { opacity: 1; }
+
 .mobile-menu-btn { display: none; }
+.burger { position: relative; display: block; width: 20px; height: 12px; }
+.burger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+}
+.burger span:first-child { top: 0; }
+.burger span:last-child { bottom: 0; }
+[aria-expanded='true'] .burger span:first-child { top: 5px; transform: rotate(45deg); }
+[aria-expanded='true'] .burger span:last-child { bottom: 5px; transform: rotate(-45deg); }
+
 .mobile-menu {
-  display: flex;
+  display: none;
   flex-direction: column;
   padding: 0.5rem var(--gutter) 1.25rem;
   border-top: 1px solid var(--line);
 }
 .mobile-menu a { padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
 .mobile-menu a[aria-current] { color: var(--white); font-weight: 700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-marker { transition: transform 0.4s var(--ease-out), width 0.4s var(--ease-out), opacity 0.2s; }
+  .burger span { transition: top 0.25s var(--ease-out), bottom 0.25s var(--ease-out), transform 0.25s var(--ease-out); }
+
+  /* entrance: the ball rolls in, then the links drop in one by one */
+  .navbar-mark { animation: logo-roll 0.8s var(--ease-out) both; }
+  .navbar-links a { animation: link-drop 0.45s var(--ease-out) both; animation-delay: calc(250ms + var(--i) * 50ms); }
+  .navbar-logo:hover .navbar-mark { animation: logo-spin 0.7s var(--ease-out); }
+}
+@keyframes logo-roll { from { transform: translateX(-28px) rotate(-360deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes logo-spin { to { transform: rotate(360deg); } }
+@keyframes link-drop { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* ── Hero: a chalk-lined pitch boundary ── */
 .hero { padding: clamp(2rem, 5vw, 4rem) 0 var(--section); }
@@ -601,6 +632,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 900px) {
   .navbar-links { display: none; }
   .mobile-menu-btn { display: inline-grid; }
+  .mobile-menu {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    border-bottom: 2px solid var(--white);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path 0.35s var(--ease-out), visibility 0s 0.35s;
+  }
+  .mobile-menu[data-open='true'] { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 0.4s var(--ease-out); }
+  .mobile-menu a { opacity: 0; transform: translateY(-6px); transition: opacity 0.2s, transform 0.2s; }
+  .mobile-menu[data-open='true'] a {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+    transition-delay: calc(80ms + var(--i) * 40ms);
+  }
   .pitch { grid-template-columns: 1fr; min-height: 0; }
   .contact-col { gap: 1.25rem; }
   .contact-buttons-stack { flex-direction: row; flex-wrap: wrap; }
@@ -942,4 +993,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .deck-list span { font-family: var(--display); font-weight: 800; min-width: 1.5rem; }
   .deck-card .player-stats + .deck-list { margin-top: 0.75rem; }
   .deck-note { margin-top: 0.9rem; color: var(--ink-2); font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu, .mobile-menu a { transition: none !important; }
 }
