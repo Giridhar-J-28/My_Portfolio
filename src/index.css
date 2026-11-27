@@ -865,7 +865,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pin-ticks { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion-ok .match-stats { height: calc(100svh + 4 * 55svh); padding: 0; }
+  .motion-ok .match-stats { height: calc(100svh + 5 * 55svh); padding: 0; }
   .motion-ok .stats-pin {
     position: sticky;
     top: 64px;

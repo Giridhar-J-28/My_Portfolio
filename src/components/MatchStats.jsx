@@ -7,6 +7,7 @@ const stats = [
   { value: String(projectsData.length), label: `projects built, ${projectsData.filter((p) => p.github).length} with their code on GitHub` },
   { value: '98.75%', label: 'test accuracy: rice type classifier, PyTorch, 18,000+ samples' },
   { value: '94.6%', label: 'test accuracy: animal face CNN on AFHQ, three classes' },
+  { value: '97.9%', label: 'answers correct: Byte Bistro RAG, scored on 47 test questions, fully offline' },
   { value: '4', label: 'steps in Safekeep: extract the text, identify the document, translate it, summarise it' },
 ];
 

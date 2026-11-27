@@ -42,6 +42,9 @@ const faces = [
   <ProjectFace title="Animal Face Classification">
     <p className="deck-note">Three-block CNN: cat, dog or wild.</p>
   </ProjectFace>,
+  <ProjectFace title="Byte Bistro RAG">
+    <p className="deck-note">Prompt changes measured, not guessed: 91.5% to 97.9%.</p>
+  </ProjectFace>,
   <ProjectFace title="Safekeep">
     <ol className="deck-list">
       {['Extract the text', 'Identify the document', 'Translate it', 'Summarise it'].map((s, i) => (

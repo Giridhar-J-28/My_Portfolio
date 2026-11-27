@@ -115,23 +115,23 @@ export const projectsData = [
       'Python',
       'RAG',
       'Ollama',
-      'NumPy',
-      'LLM'
+      'LLM',
+      'Evaluation'
     ],
-    description: 'A Retrieval-Augmented Generation system built from scratch in Python that answers questions about a fictional cafe\'s employee handbook. The handbook is split into paragraph chunks, embedded with nomic-embed-text, and matched to questions using cosine similarity before being passed to a local qwen3 model to generate answers. Runs fully offline through Ollama, with no API keys or cloud services.',
+    description: 'A Retrieval-Augmented Generation system built from scratch in Python that answers questions about a fictional cafe\'s employee handbook. The handbook is split into paragraph chunks, embedded with nomic-embed-text, and matched to questions using cosine similarity before being passed to a local qwen3:4b-instruct model. An evaluation script scores retrieval (hit@k, MRR), "I don\'t know" handling and answer correctness with an LLM-as-judge on 47 test questions; measured prompt changes raised overall correctness from 91.5% to 97.9%. Runs fully offline through Ollama.',
     github: 'https://github.com/Giridhar-J-28/Byte-Bistro-RAG',
     stats: [
       {
-        label: 'Runs',
-        value: 'Offline'
+        label: 'Correct',
+        value: '97.9%'
       },
       {
-        label: 'LLM',
-        value: 'qwen3'
+        label: 'Test Qs',
+        value: '47'
       },
       {
-        label: 'Embedder',
-        value: 'nomic'
+        label: 'Hit@3',
+        value: '1.0'
       }
     ]
   },

@@ -14,7 +14,7 @@ export default function ContactButtons({ keys = ['email', 'linkedin', 'cv', 'git
   return (
     <div className={`contact-buttons ${className}`}>
       {keys.map((key, i) => {
-        const { label, url } = contacts[key];
+        const { label, url, download } = contacts[key];
         const external = url.startsWith('http');
         return (
           <a
@@ -22,7 +22,7 @@ export default function ContactButtons({ keys = ['email', 'linkedin', 'cv', 'git
             href={url}
             className={i === 0 ? 'btn btn-primary' : 'btn'}
             {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-            {...(key === 'cv' && { download: true })}
+            download={download}
           >
             {icons[key]}
             <span>{label}</span>
