@@ -136,6 +136,32 @@ export const projectsData = [
     ]
   },
   {
+    title: 'n8n Weather Bot',
+    category: 'Automation',
+    tags: [
+      'n8n',
+      'REST API',
+      'Telegram',
+      'Docker'
+    ],
+    description: 'A self-hosted n8n workflow that runs every morning, fetches the live temperature and wind speed for Leeds from the Open-Meteo API, decides whether a coat is needed (below 8°C) with conditional branching, and sends the result to my phone through a Telegram bot. Built to learn workflow automation: triggers, REST APIs, expressions and credentials.',
+    github: 'https://github.com/Giridhar-J-28/N8N-Weather-Bot',
+    stats: [
+      {
+        label: 'Runs',
+        value: '8:00'
+      },
+      {
+        label: 'Threshold',
+        value: '8°C'
+      },
+      {
+        label: 'Alerts',
+        value: 'Telegram'
+      }
+    ]
+  },
+  {
     title: 'Ubuntu Home Server',
     category: 'Backend / Networking',
     tags: [
