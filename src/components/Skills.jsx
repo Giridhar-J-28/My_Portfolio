@@ -45,6 +45,7 @@ const skillCategories = [
     skills: [
       { name: 'Git & GitHub', level: 85 },
       { name: 'Docker', level: 70 },
+      { name: 'n8n', level: 50 },
     ],
   },
 ];
