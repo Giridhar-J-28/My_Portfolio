@@ -162,6 +162,32 @@ export const projectsData = [
     ]
   },
   {
+    title: 'CV Tailoring Bot',
+    category: 'Automation',
+    tags: [
+      'n8n',
+      'Ollama',
+      'LLM',
+      'Telegram',
+      'JavaScript'
+    ],
+    description: 'A Telegram bot that tailors my CV to each job I apply for. I send it a job ad link or paste the description, and an n8n workflow fetches and cleans the page (using its JobPosting JSON-LD data when available), then compares the job with my CV using qwen3:8b running locally through Ollama, so my CV never goes to a cloud AI service. It replies with a match score out of 10, skills to highlight, gaps to address, keywords to mirror and a 120–160 word cover letter paragraph built only from facts in my CV. It is locked to my own chat ID, asks for pasted text when sites block bots, and is exposed to Telegram through an ngrok webhook tunnel.',
+    stats: [
+      {
+        label: 'Model',
+        value: 'Qwen3 8B'
+      },
+      {
+        label: 'Runs',
+        value: 'Local'
+      },
+      {
+        label: 'Workflow',
+        value: 'n8n'
+      }
+    ]
+  },
+  {
     title: 'Ubuntu Home Server',
     category: 'Backend / Networking',
     tags: [
