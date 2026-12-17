@@ -35,7 +35,7 @@ export default function App() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const targets = document.querySelectorAll(
-      '.section-head, .player-card, .about-grid > *, .skill-table, .roles-table, .ticket, .footer-grid'
+      '.section-head, .player-card, .about-grid > *, .skill-card, .roles-table, .ticket, .footer-grid'
     );
     const observer = new IntersectionObserver((entries) => {
       // stagger only what enters together, capped so nothing waits long
@@ -83,7 +83,7 @@ export default function App() {
               <ContactButtons />
             </div>
           </div>
-          <div className="footer-base">Giridhar Jambunathan</div>
+          <div className="footer-base">Giridhar Jambunathan · Product names and logos are trademarks of their owners</div>
         </div>
       </footer>
 

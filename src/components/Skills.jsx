@@ -1,51 +1,53 @@
-// Self-assessed level (0–100) shown as a word and four chalk marks, never as a percentage.
+import { Languages, Network, Search, Sparkles } from 'lucide-react';
+
+// Self-assessed level (0–100) shown as a word and four bar segments, never as a percentage.
 const levels = ['Familiar', 'Intermediate', 'Proficient', 'Advanced'];
 const rank = (level) => (level >= 85 ? 3 : level >= 75 ? 2 : level >= 65 ? 1 : 0);
 
 const skillCategories = [
   {
+    title: 'AI & Machine Learning',
+    skills: [
+      { name: 'PyTorch', level: 78, logo: 'pytorch' },
+      { name: 'scikit-learn', level: 78, logo: 'scikitlearn' },
+      { name: 'NumPy & Pandas', level: 85, logo: 'numpy' },
+      { name: 'NLP', level: 70, Glyph: Languages },
+      { name: 'RAG', level: 70, Glyph: Search },
+      { name: 'LLMs', level: 70, Glyph: Sparkles },
+      { name: 'Matplotlib', level: 80, logo: 'matplotlib-icon' },
+    ],
+  },
+  {
     title: 'Languages',
     skills: [
-      { name: 'Python', level: 88 },
-      { name: 'JavaScript (ES6+)', level: 85 },
-      { name: 'TypeScript', level: 75 },
+      { name: 'Python', level: 88, logo: 'python' },
+      { name: 'JavaScript (ES6+)', level: 85, logo: 'javascript' },
+      { name: 'TypeScript', level: 75, logo: 'typescript' },
     ],
   },
   {
     title: 'Web Development',
     skills: [
-      { name: 'React.js', level: 82 },
-      { name: 'Node.js & Express', level: 80 },
-      { name: 'HTML5 & CSS3', level: 85 },
-      { name: 'REST APIs', level: 78 },
+      { name: 'React.js', level: 82, logo: 'react' },
+      { name: 'Node.js & Express', level: 80, logo: 'nodejs' },
+      { name: 'HTML5 & CSS3', level: 85, logo: 'html-5' },
+      { name: 'REST APIs', level: 78, Glyph: Network },
     ],
   },
   {
     title: 'Databases',
     skills: [
-      { name: 'MySQL', level: 80 },
-      { name: 'MongoDB', level: 75 },
-      { name: 'SQLite', level: 72 },
-    ],
-  },
-  {
-    title: 'AI & Machine Learning',
-    skills: [
-      { name: 'PyTorch', level: 78 },
-      { name: 'scikit-learn', level: 78 },
-      { name: 'NumPy & Pandas', level: 85 },
-      { name: 'NLP', level: 70 },
-      { name: 'RAG', level: 70 },
-      { name: 'LLMs', level: 70 },
-      { name: 'Matplotlib', level: 80 },
+      { name: 'MySQL', level: 80, logo: 'mysql' },
+      { name: 'MongoDB', level: 75, logo: 'mongodb' },
+      { name: 'SQLite', level: 72, logo: 'sqlite' },
     ],
   },
   {
     title: 'Tools & Platforms',
     skills: [
-      { name: 'Git & GitHub', level: 85 },
-      { name: 'Docker', level: 70 },
-      { name: 'n8n', level: 75 },
+      { name: 'Git & GitHub', level: 85, logo: 'git' },
+      { name: 'Docker', level: 70, logo: 'docker' },
+      { name: 'n8n', level: 75, logo: 'n8n' },
     ],
   },
 ];
@@ -61,20 +63,24 @@ export default function Skills() {
 
         <div className="skills-grid">
           {skillCategories.map(({ title, skills }) => (
-            <table key={title} className="table skill-table">
-              <caption>{title}</caption>
-              <tbody>
-                {skills.map(({ name, level }) => (
-                  <tr key={name}>
-                    <th scope="row">{name}</th>
-                    <td className="skill-pips" aria-hidden="true">
-                      {levels.map((l, i) => <span key={l} className={i <= rank(level) ? 'on' : ''} />)}
-                    </td>
-                    <td className="skill-level">{levels[rank(level)]}</td>
-                  </tr>
+            <article key={title} className="skill-card">
+              <header className="skill-card-head">
+                <h3>{title}</h3>
+                <span>{String(skills.length).padStart(2, '0')}</span>
+              </header>
+              <ul>
+                {skills.map(({ name, level, logo, Glyph }) => (
+                  <li key={name} className="skill-row" style={{ '--r': rank(level) + 1 }}>
+                    <span className="skill-icon" aria-hidden="true">
+                      {logo ? <img src={`/icons/${logo}.svg`} alt="" width="22" height="22" loading="lazy" /> : <Glyph size={18} />}
+                    </span>
+                    <span className="skill-name">{name}</span>
+                    <span className="skill-level">{levels[rank(level)]}</span>
+                    <span className="skill-bar" aria-hidden="true"><i /></span>
+                  </li>
                 ))}
-              </tbody>
-            </table>
+              </ul>
+            </article>
           ))}
         </div>
       </div>

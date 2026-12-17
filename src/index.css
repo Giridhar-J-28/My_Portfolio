@@ -665,31 +665,80 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
-.skill-table caption {
-  text-align: left;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.6rem;
-  text-transform: uppercase;
-  line-height: 1;
-  padding-bottom: 0.75rem;
+/* AI & ML leads, two rows tall; the other four fill the columns beside it */
+.skill-card:first-child { grid-row: span 2; }
+.skill-card {
+  padding: 1.25rem 1.35rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(116, 172, 223, 0.1), rgba(5, 11, 26, 0.35) 55%);
+  transition: border-color 0.25s;
 }
-.skill-table th { width: 45%; padding-block: 0.6rem; }
-.skill-table td { padding-block: 0.6rem; vertical-align: middle; }
-.skill-table th { width: auto; }
-.skill-pips { width: 5.5rem; white-space: nowrap; }
-.skill-pips span { display: inline-block; width: 1rem; height: 6px; margin-right: 3px; background: var(--ink); vertical-align: middle; }
-.skill-pips span.on { background: var(--white); }
-.skill-level {
-  width: 6.5rem;
-  text-align: right !important;
-  padding-right: 0 !important;
-  font-size: 0.9rem;
-  font-weight: 600;
+.skill-card:hover { border-color: rgba(116, 172, 223, 0.55); }
+.skill-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.skill-card-head h3 { font-family: var(--display); font-weight: 800; font-size: 1.55rem; line-height: 1; text-transform: uppercase; }
+.skill-card-head span { font-family: var(--display); font-weight: 800; font-size: 1.1rem; color: var(--sky); }
+.skill-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 0.8rem;
+  row-gap: 0.4rem;
+  align-items: center;
+  padding: 0.7rem 0;
+}
+.skill-row + .skill-row { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+/* white tile behind every logo, so dark marks (Ollama, Express) and colour marks read the same */
+.skill-icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--ink);
+}
+.skill-icon img { width: 22px; height: 22px; object-fit: contain; }
+.skill-name { font-weight: 600; line-height: 1.2; min-width: 0; }
+.skill-level { font-size: 0.8rem; font-weight: 600; color: var(--chalk-2); text-align: right; }
+.skill-bar, .skill-bar i {
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--seg, rgba(255, 255, 255, 0.14)) 0 calc(25% - 3px), transparent calc(25% - 3px) 25%);
+  background-size: 100% 100%;
+}
+.skill-bar { grid-column: 2 / -1; position: relative; border-radius: 3px; }
+.skill-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--r) * 25%);
+  background-size: calc(100% / var(--r) * 4) 100%;
+  --seg: var(--sky);
+}
+.skill-row:hover .skill-icon { outline: 2px solid var(--sky); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  /* the bars fill when the card swings into view */
+  .skill-bar i { transition: clip-path 0.9s var(--ease-out) calc(var(--reveal-delay, 0ms) + 250ms); }
+  .motion-ok .skill-card:not(.is-in) .skill-bar i { clip-path: inset(0 100% 0 0); }
+  .skill-icon { transition: outline-color 0.2s; }
+}
+@media (max-width: 1024px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .skill-card:first-child { grid-row: auto; }
 }
 
 .roles-table td:nth-child(2) { width: 32%; }
@@ -894,12 +943,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero-role { animation: rise-in 0.55s var(--ease-out) 180ms both; }
   .scoreboard { animation: rise-in 0.55s var(--ease-out) 260ms both; }
 
-  .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-table, .roles-table, .ticket, .footer-grid) {
+  .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-card, .roles-table, .ticket, .footer-grid) {
     transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
     transform-origin: 50% 100%;
   }
-  .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-table, .roles-table, .ticket, .footer-grid):not(.is-in) {
+  .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-card, .roles-table, .ticket, .footer-grid):not(.is-in) {
     opacity: 0;
     transform: perspective(1000px) rotateX(28deg) translateY(48px) scale(0.94);
   }
