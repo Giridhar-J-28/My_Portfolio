@@ -999,9 +999,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pin-num { color: var(--white); }
 .pin-label { max-width: 34ch; font-size: 1.1rem; color: var(--chalk-2); }
 .pin-ticks { display: none; }
+.stat-snap { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion-ok .match-stats { height: calc(100svh + var(--n, 5) * 45svh); padding: 0; }
+  .motion-ok .match-stats { position: relative; height: calc(100svh + var(--n, 5) * 70svh); padding: 0; }
+  /* snap target for stat i: the middle of its scroll slice (+8px: html scroll-padding 72px minus the 64px pin offset) */
+  .motion-ok .stat-snap {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    top: calc((var(--n) * 70svh + 64px) * (var(--i) + 0.5) / var(--n) + 8px);
+    scroll-snap-align: start;
+  }
+  html.motion-ok:has(.stat-snap) { scroll-snap-type: y proximity; }
   /* the board sits on chalked pitch markings: halfway line and centre circle */
   .motion-ok .stats-pin::before {
     content: '';

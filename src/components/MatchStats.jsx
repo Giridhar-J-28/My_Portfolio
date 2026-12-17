@@ -57,6 +57,8 @@ export default function MatchStats() {
           <StatDeck stats={stats} active={active} />
         </div>
       </div>
+      {/* one snap point per stat, so a flick of the wheel lands on each project instead of skipping past it */}
+      {stats.map(({ label }, i) => <span key={label} className="stat-snap" style={{ '--i': i }} aria-hidden="true" />)}
     </section>
   );
 }
