@@ -15,9 +15,21 @@ const navItems = [
 function scrollToSection(id) {
   const el = document.getElementById(id);
   if (el) {
-    // the hero is sticky, so measuring it gives where it is stuck (each click crept up 72px): home is always the top
-    const top = id === 'home' ? 0 : el.getBoundingClientRect().top + window.scrollY - 72;
-    window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (id === 'home') {
+      // fade out, jump to the top while hidden, fade back in: no replaying every scroll effect on the way up
+      const root = document.documentElement;
+      if (still || window.scrollY === 0) { window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+      if (root.classList.contains('is-jumping')) return;
+      root.classList.add('is-jumping');
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        requestAnimationFrame(() => root.classList.remove('is-jumping'));
+      }, 220);
+      return;
+    }
+    const top = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top, behavior: still ? 'auto' : 'smooth' });
   }
 }
 

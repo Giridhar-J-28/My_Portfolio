@@ -1520,3 +1520,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu, .mobile-menu a { transition: none !important; }
 }
+
+/* navbar name link: the page fades out, jumps to the top, fades back in */
+main, .footer { transition: opacity 0.22s ease; }
+html.is-jumping main, html.is-jumping .footer { opacity: 0; }
+html.is-jumping { scroll-snap-type: none !important; }
