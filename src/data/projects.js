@@ -172,6 +172,7 @@ export const projectsData = [
       'JavaScript'
     ],
     description: 'A Telegram bot that tailors my CV to each job I apply for. I send it a job ad link or paste the description, and an n8n workflow fetches and cleans the page (using its JobPosting JSON-LD data when available), then compares the job with my CV using qwen3:8b running locally through Ollama, so my CV never goes to a cloud AI service. It replies with a match score out of 10, skills to highlight, gaps to address, keywords to mirror and a 120–160 word cover letter paragraph built only from facts in my CV. It is locked to my own chat ID, asks for pasted text when sites block bots, and is exposed to Telegram through an ngrok webhook tunnel.',
+    github: 'https://github.com/Giridhar-J-28/N8N-CV-Tailoring-Bot',
     stats: [
       {
         label: 'Model',

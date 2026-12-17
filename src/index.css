@@ -1001,7 +1001,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pin-ticks { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion-ok .match-stats { height: calc(100svh + 5 * 55svh); padding: 0; }
+  .motion-ok .match-stats { height: calc(100svh + var(--n, 5) * 45svh); padding: 0; }
   /* the board sits on chalked pitch markings: halfway line and centre circle */
   .motion-ok .stats-pin::before {
     content: '';
@@ -1068,7 +1068,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   .motion-ok .pin-stats { container-type: inline-size; }
   /* sized to the column so the widest score (98.75%) never runs under the deck */
-  .motion-ok .pin-value { font-size: min(15rem, 30cqi); }
+  /* longer values (Content, 98.75%) shrink so they never run under the deck */
+  .motion-ok .pin-value { font-size: min(15rem, 30cqi, calc(150cqi / var(--len, 4))); }
   .motion-ok .pin-label { font-size: clamp(1.1rem, 2vw, 1.5rem); max-width: 30ch; color: var(--white); }
   .motion-ok .pin-ticks { display: flex; gap: 0.5rem; }
   .motion-ok .pin-ticks span {
@@ -1161,7 +1162,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   /* waiting cards stand back in depth, turned slightly; a used card turns over like a page and is gone */
   .deck-card[data-state='next'] {
     transform: translate3d(calc(var(--k) * 18px), calc(var(--k) * -14px), calc(var(--k) * -90px)) rotateY(-14deg);
-    opacity: calc(1 - var(--k) * 0.2);
+    opacity: max(0, 1 - var(--k) * 0.25);
     z-index: calc(10 - var(--k));
   }
   .deck-card[data-state='next'] > * { opacity: 0.3; }
