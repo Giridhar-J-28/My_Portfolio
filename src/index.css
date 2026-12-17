@@ -985,9 +985,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: 0.88rem;
   color: var(--chalk-2);
 }
-.footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-.footer-links a, .footer-top { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--chalk-2); transition: color 0.2s; }
-.footer-links a:hover, .footer-top:hover { color: var(--white); }
+.footer-name { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: 0.02em; text-transform: uppercase; color: var(--white); }
+.footer-top { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--chalk-2); transition: color 0.2s; }
+.footer-top:hover { color: var(--white); }
 .footer-legal { grid-column: 1 / -1; font-size: 0.8rem; opacity: 0.8; }
 .footer-top { grid-column: 2; grid-row: 1; justify-self: end; gap: 0.45rem; font-weight: 600; }
 @media (max-width: 640px) {

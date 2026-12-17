@@ -8,14 +8,6 @@ const facts = [
   { icon: Briefcase, label: 'Looking for', value: 'Internships & graduate roles' },
   { icon: Brain, label: 'Focus', value: 'AI engineer' },
 ];
-const links = [
-  { id: 'projects', label: 'Projects' },
-  { id: 'about', label: 'Profile' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Roles' },
-  { id: 'certificates', label: 'Certificates' },
-];
-
 // Full time: the last screen asks for the one thing the page is for, a message.
 export default function Footer() {
   return (
@@ -45,10 +37,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-base">
-          <nav className="footer-links" aria-label="Footer">
-            {links.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
-          </nav>
-          <p className="footer-legal">© 2026 Giridhar Jambunathan · Product names and logos are trademarks of their owners</p>
+          <p className="footer-name">Giridhar Jambunathan</p>
+          <p className="footer-legal">© 2026 · Product names and logos are trademarks of their owners</p>
           <a href="#home" className="footer-top">
             <ArrowUp size={16} aria-hidden="true" />
             <span>Back to kick-off</span>
