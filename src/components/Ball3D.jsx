@@ -141,6 +141,9 @@ export default function Ball3D({ className = '' }) {
       canvas.addEventListener('pointermove', move);
       canvas.addEventListener('pointerup', up);
       canvas.addEventListener('pointercancel', up);
+      // a 'kick' event on the canvas (the footer keepy-uppy) sends the ball into a fast backspin
+      const onKick = () => { vel.x -= 0.22; vel.y += (Math.random() - 0.5) * 0.12; kick(); };
+      canvas.addEventListener('kick', onKick);
 
       const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); });
       io.observe(canvas);
@@ -156,6 +159,7 @@ export default function Ball3D({ className = '' }) {
         canvas.removeEventListener('pointermove', move);
         canvas.removeEventListener('pointerup', up);
         canvas.removeEventListener('pointercancel', up);
+        canvas.removeEventListener('kick', onKick);
         geo.dispose();
         mat.dispose();
         renderer.dispose();

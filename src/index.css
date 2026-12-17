@@ -1180,17 +1180,41 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes progress-run { from { transform: translateX(0); } to { transform: translateX(100%); } }
 @keyframes progress-spin { to { transform: rotate(2160deg); } }
 
-/* goal: the ball rests in the net by default; with motion it is scored on arrival */
-.goal { display: block; width: min(260px, 100%); height: auto; margin-bottom: 1.75rem; overflow: visible; }
+/* footer keepy-uppy: the 3D ball bounces over its own shadow */
 .footer-shot { display: flex; flex-direction: column; }
-.footer-shot .goal { width: min(420px, 100%); margin: 0 auto 1.5rem; }
-.goal-ball, .goal-net { transform-box: fill-box; transform-origin: center; }
+.juggle { display: flex; flex-direction: column; align-items: center; margin-bottom: 1.5rem; }
+.juggle-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  width: min(360px, 100%);
+  height: 260px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.juggle-stage:focus-visible { outline-offset: 6px; border-radius: 16px; }
+.juggle-bounce, .juggle-lift { display: block; width: 150px; height: 150px; }
+.juggle-lift { transform-origin: 50% 100%; }
+.juggle-ball { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.juggle-ball.ball3d-fallback { padding: 12px; }
+.juggle-shadow {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 120px;
+  height: 18px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(116, 172, 223, 0.45), transparent);
+}
+.juggle-count { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 1.4rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--chalk-2); }
+.juggle-count strong { font-family: var(--display); font-weight: 900; font-size: 1.8rem; line-height: 1; color: var(--white); min-width: 1.5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.juggle-hint { color: var(--sky); }
 
 @media (prefers-reduced-motion: no-preference) {
-
-  .motion-ok .goal:not(.is-scored) .goal-ball { opacity: 0; }
-  .goal.is-scored .goal-ball { animation: score 1.1s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
-  .goal.is-scored .goal-net { animation: net-ripple 0.55s var(--ease-out) 0.55s both; }
+  .juggle-bounce { animation: juggle 1.6s infinite; }
+  .juggle-shadow { animation: juggle-shadow 1.6s infinite; }
 
   @media (hover: hover) {
     .card-ball {
@@ -1207,21 +1231,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
 }
 
-@keyframes score {
-  0% { transform: translate(140px, 0) rotate(0); opacity: 0; }
-  10% { opacity: 1; }
-  30% { transform: translate(72px, -36px) rotate(-260deg); }
-  55% { transform: translate(-4px, -26px) rotate(-540deg); }
-  65% { transform: translate(-9px, -20px) rotate(-560deg); }
-  82% { transform: translate(-3px, 0) rotate(-610deg); }
-  91% { transform: translate(-1px, -5px) rotate(-620deg); }
-  100% { transform: none; opacity: 1; }
+/* idle bounce: falls fast, squashes on the ground, rises slowing to the top */
+@keyframes juggle {
+  0%, 100% { transform: translateY(-70px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  46% { transform: translateY(0) scale(1); animation-timing-function: linear; }
+  50% { transform: translateY(0) scale(1.1, 0.88); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  56% { transform: translateY(-6px) scale(1); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
 }
-@keyframes net-ripple {
-  0% { transform: none; }
-  35% { transform: scale(1.05, 1.04); }
-  70% { transform: scale(0.985); }
-  100% { transform: none; }
+@keyframes juggle-shadow {
+  0%, 100% { scale: 0.55; opacity: 0.45; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  48% { scale: 1.05; opacity: 1; animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
 }
 @keyframes bounce {
   0% { transform: translateY(-16px); }

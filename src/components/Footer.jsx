@@ -1,6 +1,6 @@
 import { ArrowUp, MapPin, Briefcase, Brain } from 'lucide-react';
 import ContactButtons from './ContactButtons';
-import Goal from './Goal';
+import Juggle from './Juggle';
 
 // what a recruiter checks before writing: where, what kind of role, what kind of work
 const facts = [
@@ -37,9 +37,9 @@ export default function Footer() {
               ))}
             </dl>
           </div>
-          {/* the goal sits right above the buttons: the shot lands where the visitor clicks */}
+          {/* the ball keeps bouncing right above the buttons; a tap kicks it */}
           <div className="footer-shot">
-            <Goal />
+            <Juggle />
             <ContactButtons />
           </div>
         </div>
