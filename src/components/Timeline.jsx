@@ -1,6 +1,12 @@
+import { Check } from 'lucide-react';
+
+// `badge` is the society's short name; `lead` marks a head role, shown with a captain's armband.
 const experienceData = [
   {
     role: 'Marketing Joint Head',
+    badge: 'ISTE',
+    lead: true,
+    months: 9,
     company: 'Indian Society of Technical Education (ISTE)',
     location: 'Mumbai, India',
     period: 'July 2024 – March 2025',
@@ -13,6 +19,8 @@ const experienceData = [
   },
   {
     role: 'Logistics Executive',
+    badge: 'ITSA',
+    months: 9,
     company: 'Information Technology Student Association (ITSA)',
     location: 'Mumbai, India',
     period: 'July 2023 – March 2024',
@@ -34,25 +42,28 @@ export default function Timeline() {
           <p className="section-note">Student societies, Mumbai.</p>
         </header>
 
-        <table className="table roles-table">
-          <tbody>
-            {experienceData.map(({ role, company, location, period, description, bullets }) => (
-              <tr key={role}>
-                <td className="table-period">{period}</td>
-                <td>
-                  <strong className="role-name">{role}</strong>
-                  <span className="table-meta">{company} · {location}</span>
-                </td>
-                <td>
-                  <p className="role-desc">{description}</p>
-                  <ul className="role-bullets">
-                    {bullets.map((b) => <li key={b}>{b}</li>)}
-                  </ul>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ol className="roles-grid">
+          {experienceData.map(({ role, badge, lead, months, company, location, period, description, bullets }) => (
+            <li key={role} className="role-card">
+              <div className="role-top">
+                <span className="role-badge" aria-hidden="true">{badge}</span>
+                <div className="role-when">
+                  <span>{period}</span>
+                  <span className="role-months">{months} months</span>
+                </div>
+              </div>
+              <h3 className="role-name">
+                {role}
+                {lead && <><span className="role-armband" title="Head role" aria-hidden="true">C</span><span className="sr-only"> (head role)</span></>}
+              </h3>
+              <p className="role-org">{company} · {location}</p>
+              <p className="role-desc">{description}</p>
+              <ul className="role-bullets">
+                {bullets.map((b) => <li key={b}><Check size={16} aria-hidden="true" />{b}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

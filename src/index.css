@@ -741,12 +741,74 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .skill-card:first-child { grid-row: auto; }
 }
 
-.roles-table td:nth-child(2) { width: 32%; }
-.role-name { font-size: 1.1rem; }
-.role-desc { color: var(--chalk-2); max-width: 60ch; }
-.role-bullets { margin-top: 0.5rem; }
-.role-bullets li { position: relative; padding-left: 1.1rem; color: var(--chalk-2); }
-.role-bullets li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.5rem; border-top: 2px solid var(--white); }
+/* ── Co-curricular roles: one card per society, head roles wear the captain's armband ── */
+.roles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.role-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.6rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(116, 172, 223, 0.12), rgba(5, 11, 26, 0.35) 55%);
+  transition: border-color 0.25s, translate 0.25s var(--ease-out);
+}
+.role-card:hover { border-color: rgba(116, 172, 223, 0.55); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .role-card:hover { translate: 0 -3px; }
+}
+.role-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
+.role-badge {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+.role-when { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; font-size: 0.88rem; font-weight: 600; color: var(--chalk-2); text-align: right; }
+.role-months {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--white);
+  font-size: 0.78rem;
+}
+.role-name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+/* the armband: a gold band with a C, as a captain wears it */
+.role-armband {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 1.5rem;
+  border-radius: 5px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+}
+.role-org { margin-top: 0.6rem; color: var(--sky); font-weight: 600; }
+.role-desc { margin-top: 1rem; color: var(--chalk-2); max-width: 60ch; }
+.role-bullets { display: grid; gap: 0.55rem; margin-top: auto; padding-top: 1.25rem; }
+.role-bullets li { display: flex; gap: 0.6rem; align-items: flex-start; color: var(--white); }
+.role-bullets svg { flex: none; margin-top: 0.25em; color: var(--sky); }
+@media (max-width: 760px) {
+  .roles-grid { grid-template-columns: 1fr; }
+}
 
 /* ── Certificate as a match ticket ── */
 .ticket {
@@ -896,10 +958,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .contact-buttons-stack { flex-direction: row; flex-wrap: wrap; }
   .contact-buttons-stack .btn { flex: 1 1 calc(50% - 0.75rem); }
   .about-grid { grid-template-columns: 1fr; }
-  .roles-table tr { display: grid; grid-template-columns: 1fr; }
-  .roles-table td { border: 0 !important; padding: 0 0 0.5rem; width: auto !important; }
-  .roles-table tr { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .roles-table tr:first-child { border-top: 1px solid var(--line); }
   .footer-grid { grid-template-columns: 1fr; }
 }
 
@@ -943,12 +1001,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero-role { animation: rise-in 0.55s var(--ease-out) 180ms both; }
   .scoreboard { animation: rise-in 0.55s var(--ease-out) 260ms both; }
 
-  .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-card, .roles-table, .ticket, .footer-grid) {
+  .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-card, .role-card, .ticket, .footer-grid) {
     transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
     transform-origin: 50% 100%;
   }
-  .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-card, .roles-table, .ticket, .footer-grid):not(.is-in) {
+  .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-card, .role-card, .ticket, .footer-grid):not(.is-in) {
     opacity: 0;
     transform: perspective(1000px) rotateX(28deg) translateY(48px) scale(0.94);
   }
