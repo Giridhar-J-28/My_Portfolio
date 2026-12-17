@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import useScrollProgress from '../hooks/useScrollProgress';
 
-const words = 'I build machine learning projects end to end: from cleaning the data to training, testing and shipping the model.'.split(' ');
+const words = 'I build projects end to end: from cleaning the data to training, testing and shipping the model.'.split(' ');
 
 // Each word brightens as the statement scrolls through the viewport.
 export default function Statement() {
