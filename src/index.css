@@ -1180,41 +1180,48 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes progress-run { from { transform: translateX(0); } to { transform: translateX(100%); } }
 @keyframes progress-spin { to { transform: rotate(2160deg); } }
 
-/* footer keepy-uppy: the 3D ball bounces over its own shadow */
+/* footer keepy-uppy: the ball (moved by Juggle.jsx physics) over its shadow, a scoreboard below */
 .footer-shot { display: flex; flex-direction: column; }
 .juggle { display: flex; flex-direction: column; align-items: center; margin-bottom: 1.5rem; }
 .juggle-stage {
   position: relative;
-  display: grid;
-  justify-items: center;
-  align-items: end;
-  width: min(360px, 100%);
-  height: 260px;
+  display: block;
+  width: min(380px, 100%);
+  height: 300px;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 .juggle-stage:focus-visible { outline-offset: 6px; border-radius: 16px; }
-.juggle-bounce, .juggle-lift { display: block; width: 150px; height: 150px; }
-.juggle-lift { transform-origin: 50% 100%; }
-.juggle-ball { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.juggle-lift { position: absolute; left: calc(50% - 70px); bottom: 0; width: 140px; height: 140px; transform-origin: 50% 100%; will-change: transform; }
+.juggle-ball { display: block; width: 100%; height: 100%; }
 .juggle-ball.ball3d-fallback { padding: 12px; }
 .juggle-shadow {
   position: absolute;
-  bottom: -10px;
-  left: 50%;
+  bottom: -9px;
+  left: calc(50% - 60px);
   width: 120px;
   height: 18px;
-  translate: -50% 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(116, 172, 223, 0.45), transparent);
+  background: radial-gradient(closest-side, rgba(116, 172, 223, 0.5), transparent);
 }
-.juggle-count { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 1.4rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--chalk-2); }
-.juggle-count strong { font-family: var(--display); font-weight: 900; font-size: 1.8rem; line-height: 1; color: var(--white); min-width: 1.5ch; text-align: center; font-variant-numeric: tabular-nums; }
-.juggle-hint { color: var(--sky); }
+.juggle-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1.6rem;
+  border: 1px solid rgba(116, 172, 223, 0.35);
+  border-radius: 12px;
+  background: rgba(10, 22, 48, 0.6);
+  overflow: hidden;
+}
+.juggle-board > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-width: 9.5rem; padding: 0.55rem 1rem; }
+.juggle-board > div + div { border-left: 1px solid var(--line); }
+.juggle-board span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--chalk-2); }
+.juggle-board strong { font-family: var(--display); font-weight: 900; font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.juggle-best strong { color: var(--gold); }
+.juggle-hint { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; color: var(--sky); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .juggle-bounce { animation: juggle 1.6s infinite; }
-  .juggle-shadow { animation: juggle-shadow 1.6s infinite; }
 
   @media (hover: hover) {
     .card-ball {
@@ -1231,17 +1238,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
 }
 
-/* idle bounce: falls fast, squashes on the ground, rises slowing to the top */
-@keyframes juggle {
-  0%, 100% { transform: translateY(-70px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
-  46% { transform: translateY(0) scale(1); animation-timing-function: linear; }
-  50% { transform: translateY(0) scale(1.1, 0.88); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
-  56% { transform: translateY(-6px) scale(1); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
-}
-@keyframes juggle-shadow {
-  0%, 100% { scale: 0.55; opacity: 0.45; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
-  48% { scale: 1.05; opacity: 1; animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
-}
 @keyframes bounce {
   0% { transform: translateY(-16px); }
   35% { transform: translateY(0) scale(1.1, 0.88); }
