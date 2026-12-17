@@ -35,7 +35,7 @@ export default function App() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const targets = document.querySelectorAll(
-      '.section-head, .player-card, .about-grid > *, .skill-card, .role-card, .ticket, .footer-grid'
+      '.section-head, .player-card, .about-grid > *, .skill-card, .role-card, .cert-card, .footer-grid'
     );
     const observer = new IntersectionObserver((entries) => {
       // stagger only what enters together, capped so nothing waits long

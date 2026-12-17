@@ -1,16 +1,34 @@
 import { useState, useEffect, useRef } from 'react';
-import { X, ExternalLink, FileText } from 'lucide-react';
+import { X, ExternalLink, Maximize2, Trophy, GraduationCap, BadgeCheck } from 'lucide-react';
 
+// Award first. `file` opens in the viewer (PDF in a frame, image as is); `preview` is the card's picture.
 const certificatesData = [
   {
+    kind: 'award',
+    badge: '1st prize',
+    title: 'Certificate of Excellence: First Prize, Software Category',
+    issuer: "Colloquium'25, Department of Information Technology, St. Francis Institute of Technology",
+    platform: "Colloquium'25",
+    date: 'April 2025',
+    skills: ['Safekeep', 'Software category', 'Project competition'],
+    description:
+      "Won first prize in the software category at Colloquium'25 (IT for Good Governance) for Safekeep, my AI-powered digital document repository.",
+    file: '/certificates/colloquium-25-first-prize.jpg',
+    preview: '/certificates/colloquium-25-first-prize.jpg',
+  },
+  {
+    kind: 'course',
+    badge: 'Course',
     title: 'Supervised Machine Learning: Regression and Classification',
-    issuer: 'DeepLearning.AI & Stanford University',
+    issuer: 'DeepLearning.AI & Stanford Online',
     platform: 'Coursera',
-    date: '2025',
+    date: 'September 2026',
     skills: ['Machine Learning', 'Regression', 'Classification', 'Python', 'scikit-learn'],
     description:
       "Completed the foundational course in Andrew Ng's Machine Learning Specialization, covering supervised learning, linear & logistic regression, gradient descent, and regularization techniques.",
-    pdfUrl: '/Supervised Machine Learning Certificate.pdf',
+    file: '/Supervised Machine Learning Certificate.pdf',
+    preview: '/certificates/supervised-ml-preview.jpg',
+    verify: 'https://coursera.org/verify/U0N7LZPP0YH8',
   },
 ];
 
@@ -48,14 +66,14 @@ function CertModal({ cert, onClose }) {
           </button>
         </div>
 
-        <iframe
-          src={cert.pdfUrl + '#toolbar=0&navpanes=0&view=FitH'}
-          title={cert.title}
-          className="cert-modal-pdf"
-        />
+        {cert.file.endsWith('.pdf') ? (
+          <iframe src={cert.file + '#toolbar=0&navpanes=0&view=FitH'} title={cert.title} className="cert-modal-pdf" />
+        ) : (
+          <div className="cert-modal-pdf cert-modal-img"><img src={cert.file} alt={cert.title} /></div>
+        )}
 
         <div className="cert-modal-footer">
-          <a href={cert.pdfUrl} target="_blank" rel="noopener noreferrer" className="btn">
+          <a href={cert.file} target="_blank" rel="noopener noreferrer" className="btn">
             <ExternalLink size={16} />
             <span>Open in new tab</span>
           </a>
@@ -76,32 +94,44 @@ export default function Certificates() {
             <h2 className="section-title">Certificates</h2>
           </header>
 
-          {certificatesData.map((cert) => {
-            const { title, issuer, platform, date, skills, description } = cert;
-            return (
-              <article key={title} className="ticket">
-                <div className="ticket-stub">
-                  <span className="ticket-stub-label">Issued</span>
-                  <span className="ticket-stub-value">{date}</span>
-                  <span className="ticket-stub-label">Via</span>
-                  <span className="ticket-stub-value">{platform}</span>
-                </div>
-
-                <div className="ticket-body">
-                  <h3 className="ticket-title">{title}</h3>
-                  <p className="table-meta">{issuer}</p>
-                  <p className="ticket-desc">{description}</p>
-                  <ul className="player-tags" aria-label="Topics">
-                    {skills.map((skill) => <li key={skill}>{skill}</li>)}
-                  </ul>
-                  <button className="btn btn-primary" onClick={() => setActiveCert(cert)}>
-                    <FileText size={18} />
-                    <span>View certificate</span>
+          <div className="cert-grid">
+            {certificatesData.map((cert) => {
+              const { kind, badge, title, issuer, platform, date, skills, description, preview, verify } = cert;
+              const Icon = kind === 'award' ? Trophy : GraduationCap;
+              return (
+                <article key={title} className={`cert-card is-${kind}`}>
+                  <button className="cert-preview" onClick={() => setActiveCert(cert)} aria-label={`View certificate: ${title}`}>
+                    <img src={preview} alt="" loading="lazy" width="1400" height="1000" />
+                    <span className="cert-zoom" aria-hidden="true"><Maximize2 size={18} /></span>
                   </button>
-                </div>
-              </article>
-            );
-          })}
+                  <div className="cert-body">
+                    <div className="cert-meta">
+                      <span className="cert-badge"><Icon size={14} aria-hidden="true" />{badge}</span>
+                      <span>{platform} · {date}</span>
+                    </div>
+                    <h3 className="cert-title">{title}</h3>
+                    <p className="cert-issuer">{issuer}</p>
+                    <p className="cert-desc">{description}</p>
+                    <ul className="player-tags" aria-label="Topics">
+                      {skills.map((skill) => <li key={skill}>{skill}</li>)}
+                    </ul>
+                    <div className="cert-actions">
+                      <button className="btn btn-primary" onClick={() => setActiveCert(cert)}>
+                        <Maximize2 size={18} aria-hidden="true" />
+                        <span>View certificate</span>
+                      </button>
+                      {verify && (
+                        <a className="btn" href={verify} target="_blank" rel="noopener noreferrer">
+                          <BadgeCheck size={18} aria-hidden="true" />
+                          <span>Verify on Coursera</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
