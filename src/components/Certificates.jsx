@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { X, ExternalLink, Maximize2, Trophy, GraduationCap, BadgeCheck } from 'lucide-react';
 
-// Award first. `file` opens in the viewer (PDF in a frame, image as is); `preview` is the card's picture.
+// Award first. `file` opens in the pop-up viewer (PDF in a frame, image as is).
 const certificatesData = [
   {
     kind: 'award',
@@ -14,7 +14,6 @@ const certificatesData = [
     description:
       "Won first prize in the software category at Colloquium'25 (IT for Good Governance) for Safekeep, my AI-powered digital document repository.",
     file: '/certificates/colloquium-25-first-prize.jpg',
-    preview: '/certificates/colloquium-25-first-prize.jpg',
   },
   {
     kind: 'course',
@@ -27,7 +26,6 @@ const certificatesData = [
     description:
       "Completed the foundational course in Andrew Ng's Machine Learning Specialization, covering supervised learning, linear & logistic regression, gradient descent, and regularization techniques.",
     file: '/Supervised Machine Learning Certificate.pdf',
-    preview: '/certificates/supervised-ml-preview.jpg',
     verify: 'https://coursera.org/verify/U0N7LZPP0YH8',
   },
 ];
@@ -96,14 +94,10 @@ export default function Certificates() {
 
           <div className="cert-grid">
             {certificatesData.map((cert) => {
-              const { kind, badge, title, issuer, platform, date, skills, description, preview, verify } = cert;
+              const { kind, badge, title, issuer, platform, date, skills, description, verify } = cert;
               const Icon = kind === 'award' ? Trophy : GraduationCap;
               return (
                 <article key={title} className={`cert-card is-${kind}`}>
-                  <button className="cert-preview" onClick={() => setActiveCert(cert)} aria-label={`View certificate: ${title}`}>
-                    <img src={preview} alt="" loading="lazy" width="1400" height="1000" />
-                    <span className="cert-zoom" aria-hidden="true"><Maximize2 size={18} /></span>
-                  </button>
                   <div className="cert-body">
                     <div className="cert-meta">
                       <span className="cert-badge"><Icon size={14} aria-hidden="true" />{badge}</span>
