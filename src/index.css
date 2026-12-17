@@ -904,29 +904,107 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes cert-pop { from { opacity: 0; transform: perspective(1200px) rotateX(18deg) translateY(40px) scale(0.85); } to { opacity: 1; transform: none; } }
 .cert-modal-footer { padding: 0.9rem 1.25rem; border-top: 2px solid var(--white); }
 
-/* ── Footer: full-time contact ── */
-.footer { margin-top: var(--section); background: var(--ink); border-top: 2px solid var(--white); }
+/* ── Footer: full time, under the floodlights, a centre-circle arc chalked on its top edge ── */
+.footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--section);
+  background:
+    radial-gradient(70% 380px at 50% 0, rgba(116, 172, 223, 0.18), transparent 75%),
+    var(--ink);
+  border-top: 1px solid rgba(116, 172, 223, 0.45);
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(520px, 80vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.footer .container { position: relative; }
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 2rem 3rem;
-  padding: clamp(3rem, 7vw, 5rem) 0;
+  padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 4.5rem);
 }
+.footer-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.1rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(116, 172, 223, 0.45);
+  border-radius: 999px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.footer-kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 .footer-title {
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 0.88;
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  line-height: 0.86;
   text-transform: uppercase;
 }
 .footer-text { margin-top: 1rem; max-width: 46ch; font-size: 1.1rem; color: var(--chalk-2); }
+.footer-email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.75rem; }
+.footer-email a {
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  color: var(--sky);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.footer-email a:hover { color: var(--white); }
+.footer-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.footer-copy:hover { border-color: var(--sky); background: rgba(116, 172, 223, 0.1); }
 .footer-base {
-  text-align: center;
-  padding: 1.25rem 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  padding: 1rem 0 1.5rem;
   border-top: 1px solid var(--line);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--chalk-2);
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.footer-links a, .footer-top { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--chalk-2); transition: color 0.2s; }
+.footer-links a:hover, .footer-top:hover { color: var(--white); }
+.footer-legal { grid-column: 1 / -1; font-size: 0.8rem; opacity: 0.8; }
+.footer-top { grid-column: 2; grid-row: 1; justify-self: end; gap: 0.45rem; font-weight: 600; }
+@media (max-width: 640px) {
+  .footer-base { grid-template-columns: 1fr; }
+  .footer-top { grid-column: 1; grid-row: 2; justify-self: start; }
+  .footer-legal { grid-row: 3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-top svg { transition: translate 0.25s var(--ease-out); }
+  .footer-top:hover svg { translate: 0 -3px; }
 }
 
 .phone-bar { display: none; }

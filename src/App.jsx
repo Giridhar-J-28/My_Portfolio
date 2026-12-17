@@ -9,7 +9,7 @@ import MatchStats from './components/MatchStats';
 import Timeline from './components/Timeline';
 import Certificates from './components/Certificates';
 import ContactButtons from './components/ContactButtons';
-import Goal from './components/Goal';
+import Footer from './components/Footer';
 
 export default function App() {
   // The phone bar shows only between the hero's contact column and the footer's own buttons.
@@ -68,24 +68,7 @@ export default function App() {
         <Certificates />
       </main>
 
-      <footer id="contact" className="footer">
-        <div className="container">
-          <div className="footer-grid">
-            <div>
-              <h2 className="footer-title">Get in touch</h2>
-              <p className="footer-text">
-                Hiring for an ML/AI internship or graduate role? Email me or message me on LinkedIn.
-              </p>
-            </div>
-            {/* the goal sits right above the buttons: the shot lands where the visitor clicks */}
-            <div className="footer-shot">
-              <Goal />
-              <ContactButtons />
-            </div>
-          </div>
-          <div className="footer-base">Giridhar Jambunathan · Product names and logos are trademarks of their owners</div>
-        </div>
-      </footer>
+      <Footer />
 
       {/* Phones: the contact actions stay one tap away */}
       <ContactButtons keys={['email', 'linkedin', 'cv']} className={`phone-bar ${showBar ? 'is-shown' : ''}`} />
