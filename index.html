@@ -22,25 +22,19 @@
       .beat { position: relative; width: 112px; height: 112px; }
       .beat img { position: relative; width: 100%; height: 100%; border-radius: 50%; }
       .beat i { position: absolute; inset: 0; border: 2px solid #74acdf; border-radius: 50%; opacity: 0; }
-      .ecg { width: min(320px, 70vw); height: 48px; overflow: visible; }
-      .ecg path { fill: none; stroke: #74acdf; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 420; stroke-dashoffset: 420; }
       @media (prefers-reduced-motion: no-preference) {
-        /* lub-dub: two quick swells, then rest — the same 1.1 s as the trace and the rings */
+        /* lub-dub: two quick swells, then rest — in step with the rings */
         .beat img { animation: lubdub 1.1s ease-in-out infinite; }
         .beat i { animation: ring 1.1s ease-out infinite; }
         .beat i + i { animation-delay: 0.18s; }
-        .ecg path { animation: trace 1.1s linear infinite; }
       }
-      @media (prefers-reduced-motion: reduce) { .ecg path { stroke-dashoffset: 0; } }
       @keyframes lubdub { 0%, 45%, 100% { transform: scale(1); } 12% { transform: scale(1.16); } 24% { transform: scale(0.98); } 34% { transform: scale(1.1); } }
       @keyframes ring { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.1); opacity: 0; } }
-      @keyframes trace { 0% { stroke-dashoffset: 420; } 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -420; } }
     </style>
   </head>
   <body>
     <div id="loader" role="status" aria-label="Loading">
       <div class="beat"><i></i><i></i><img src="/favicon.svg" alt="" /></div>
-      <svg class="ecg" viewBox="0 0 320 48" aria-hidden="true"><path d="M0 24 H110 L124 24 L134 6 L146 44 L156 14 L164 24 H200 L210 18 L218 24 H320" /></svg>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
