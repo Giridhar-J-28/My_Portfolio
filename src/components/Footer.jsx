@@ -1,10 +1,13 @@
-import { useState } from 'react';
-import { Copy, Check, ArrowUp } from 'lucide-react';
+import { ArrowUp, MapPin, Briefcase, Brain } from 'lucide-react';
 import ContactButtons from './ContactButtons';
 import Goal from './Goal';
-import { contacts } from '../data/contact';
 
-const email = contacts.email.url.replace('mailto:', '');
+// what a recruiter checks before writing: where, what kind of role, what kind of work
+const facts = [
+  { icon: MapPin, label: 'Based in', value: 'Leeds, UK' },
+  { icon: Briefcase, label: 'Looking for', value: 'Internships & graduate roles' },
+  { icon: Brain, label: 'Focus', value: 'Machine learning & AI' },
+];
 const links = [
   { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'Profile' },
@@ -15,17 +18,6 @@ const links = [
 
 // Full time: the last screen asks for the one thing the page is for, a message.
 export default function Footer() {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = contacts.email.url; // no clipboard access: open the mail app instead
-    }
-  };
-
   return (
     <footer id="contact" className="footer">
       <div className="container">
@@ -36,13 +28,14 @@ export default function Footer() {
             <p className="footer-text">
               Hiring for an ML/AI internship or graduate role? Email me or message me on LinkedIn.
             </p>
-            <div className="footer-email">
-              <a href={contacts.email.url}>{email}</a>
-              <button type="button" className="footer-copy" onClick={copy} aria-live="polite">
-                {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-                <span>{copied ? 'Copied' : 'Copy email'}</span>
-              </button>
-            </div>
+            <dl className="footer-facts">
+              {facts.map(({ icon: Icon, label, value }) => (
+                <div key={label}>
+                  <dt><Icon size={16} aria-hidden="true" />{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           {/* the goal sits right above the buttons: the shot lands where the visitor clicks */}
           <div className="footer-shot">
