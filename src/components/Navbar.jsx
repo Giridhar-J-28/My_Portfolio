@@ -15,8 +15,8 @@ const navItems = [
 function scrollToSection(id) {
   const el = document.getElementById(id);
   if (el) {
-    const offset = 72;
-    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    // the hero is sticky, so measuring it gives where it is stuck (each click crept up 72px): home is always the top
+    const top = id === 'home' ? 0 : el.getBoundingClientRect().top + window.scrollY - 72;
     window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 }
