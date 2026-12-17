@@ -177,6 +177,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: color 0.25s;
 }
 .navbar-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.9rem; border-radius: 999px; }
+@media (pointer: coarse) { .navbar-links a { min-height: 44px; } } /* finger-sized on touch tablets */
 .navbar-links a:hover, .navbar-links a:focus-visible { color: var(--white); }
 .navbar-links.has-marker a[aria-current] { color: var(--ink); font-weight: 600; }
 .navbar-links.has-marker:hover a[aria-current]:not(:hover) { color: var(--white); font-weight: 500; }
@@ -1177,7 +1178,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes progress-spin { to { transform: rotate(2160deg); } }
 
 /* footer keepy-uppy: the ball (moved by Juggle.jsx physics) over its shadow, a scoreboard below */
-.footer-shot { display: flex; flex-direction: column; }
+.footer-shot { display: flex; flex-direction: column; min-width: 0; }
 .juggle { display: flex; flex-direction: column; align-items: center; margin-bottom: 1.5rem; }
 .juggle-stage {
   position: relative;
@@ -1211,7 +1212,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: rgba(10, 22, 48, 0.6);
   overflow: hidden;
 }
+.juggle-board { max-width: 100%; }
 .juggle-board > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-width: 9.5rem; padding: 0.55rem 1rem; }
+.juggle-board span { white-space: nowrap; }
+/* small phones: the board must fit 288px (it pushed the whole footer off screen at 320) */
+@media (max-width: 380px) {
+  .juggle-board > div { min-width: 0; gap: 0.5rem; padding: 0.5rem 0.7rem; }
+  .juggle-board span { font-size: 0.64rem; letter-spacing: 0.03em; }
+}
 .juggle-board > div + div { border-left: 1px solid var(--line); }
 .juggle-board span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--chalk-2); }
 .juggle-board strong { font-family: var(--display); font-weight: 900; font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -1382,7 +1390,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .motion-ok .pin-stats { container-type: inline-size; }
   /* sized to the column so the widest score (98.75%) never runs under the deck */
   /* longer values (Content, 98.75%) shrink so they never run under the deck */
-  .motion-ok .pin-value { font-size: min(15rem, 30cqi, calc(150cqi / var(--len, 4))); }
+  /* 28svh: on short screens (a phone turned sideways) the number pushed its label and ticks off screen */
+  .motion-ok .pin-value { font-size: min(15rem, 30cqi, calc(150cqi / var(--len, 4)), 28svh); }
+  @media (max-height: 500px) {
+    .motion-ok .stats-pin .container { padding-block: 0.75rem; }
+    .motion-ok .stats-pin .section-title { font-size: clamp(2rem, 9svh, 3rem); }
+    .motion-ok .pin-value { font-size: min(15rem, 30cqi, calc(150cqi / var(--len, 4)), 22svh); }
+    html.motion-ok .pin-label { max-width: 60ch; font-size: 1rem; }
+    html.motion-ok .pin-ticks { display: none; } /* the LIVE n/9 badge still shows progress */
+  }
   .motion-ok .pin-label { font-size: clamp(1.1rem, 2vw, 1.5rem); max-width: 30ch; color: var(--white); }
   .motion-ok .pin-ticks { display: flex; gap: 0.5rem; }
   .motion-ok .pin-ticks span {
@@ -1413,7 +1429,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   @media (min-width: 900px) {
     .motion-ok .hero { position: sticky; top: 64px; z-index: 0; padding-bottom: 2rem; }
     .motion-ok .pitch {
-      min-height: calc(100svh - 64px - clamp(2rem, 5vw, 4rem) - 2rem);
+      /* 75vw cap: a full-height hero on a tall portrait tablet (iPad Pro) left a big empty gap */
+      min-height: min(calc(100svh - 64px - clamp(2rem, 5vw, 4rem) - 2rem), 75vw);
       transform-origin: 50% 30%;
       transform: perspective(1400px) rotateX(calc(22deg * var(--p, 0))) scale(calc(1 - 0.1 * var(--p, 0)));
       opacity: calc(1 - 0.7 * var(--p, 0));
