@@ -14,7 +14,7 @@ const skillCategories = [
       { name: 'NLP', level: 70, Glyph: Languages },
       { name: 'RAG', level: 70, Glyph: Search },
       { name: 'LLMs', level: 70, Glyph: Sparkles },
-      { name: 'Matplotlib', level: 80, logo: 'matplotlib-icon' },
+      { name: 'Matplotlib', level: 80, logo: 'matplotlib.png' },
     ],
   },
   {
@@ -72,7 +72,7 @@ export default function Skills() {
                 {skills.map(({ name, level, logo, Glyph }) => (
                   <li key={name} className="skill-row" style={{ '--r': rank(level) + 1 }}>
                     <span className="skill-icon" aria-hidden="true">
-                      {logo ? <img src={`/icons/${logo}.svg`} alt="" width="22" height="22" loading="lazy" /> : <Glyph size={18} />}
+                      {logo ? <img src={`/icons/${logo.includes('.') ? logo : `${logo}.svg`}`} alt="" width="22" height="22" loading="lazy" /> : <Glyph size={18} />}
                     </span>
                     <span className="skill-name">{name}</span>
                     <span className="skill-level">{levels[rank(level)]}</span>

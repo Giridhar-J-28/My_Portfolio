@@ -31,3 +31,12 @@ DESIGN.md
 Giridhar J Cover Letter.pdf
 Screenshot*.png
 /Certificates/
+
+# Secrets and local tool output
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.taste-skill/
+shots/
+coverage/

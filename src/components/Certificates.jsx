@@ -32,18 +32,21 @@ const certificatesData = [
 
 function CertModal({ cert, onClose }) {
   const closeRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => { onCloseRef.current = onClose; });
 
   useEffect(() => {
-    const handler = (e) => { if (e.key === 'Escape') onClose(); };
+    const opener = document.activeElement; // the View certificate button: focus goes back to it on close
+    const handler = (e) => { if (e.key === 'Escape') onCloseRef.current(); };
     window.addEventListener('keydown', handler);
-    // Prevent body scroll while modal is open
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden'; // no page scroll behind the viewer
     closeRef.current?.focus();
     return () => {
       window.removeEventListener('keydown', handler);
       document.body.style.overflow = '';
+      opener?.focus?.({ preventScroll: true });
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <div className="cert-modal-overlay" onClick={onClose}>

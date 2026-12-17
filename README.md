@@ -10,7 +10,7 @@ https://my-portfolio-three-eta-84.vercel.app/
 
 ## About
 
-I am a IT student with an interest in software development, AIML, self-hosting, and building practical solutions to real-world problems.
+I am an MSc Advanced Computer Science (Artificial Intelligence) student at the University of Leeds with an interest in machine learning, AI engineering, self-hosting, and building practical solutions to real-world problems.
 
 This portfolio highlights:
 
@@ -21,11 +21,13 @@ This portfolio highlights:
 
 ## Features
 
+- Football-themed design with a 3D WebGL football (Three.js) and scroll animations
 - Responsive design
-- Modern user interface
 - Project showcase section
 - Skills and technologies section
 - Professional timeline
+- Certificates with a pop-up viewer
+- Footer keepy-uppy mini game with a saved high score
 - Optimized performance
 - Cross-device compatibility
 
@@ -34,6 +36,7 @@ This portfolio highlights:
 ### Frontend
 
 - React
+- Three.js
 - JavaScript
 - HTML5
 - CSS3
