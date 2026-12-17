@@ -6,7 +6,7 @@ import Juggle from './Juggle';
 const facts = [
   { icon: MapPin, label: 'Based in', value: 'Leeds, UK' },
   { icon: Briefcase, label: 'Looking for', value: 'Internships & graduate roles' },
-  { icon: Brain, label: 'Focus', value: 'Machine learning & AI' },
+  { icon: Brain, label: 'Focus', value: 'AI engineer' },
 ];
 const links = [
   { id: 'projects', label: 'Projects' },
