@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { FileDown } from 'lucide-react';
 import Football from './Football';
+import { contacts } from '../data/contact';
 
 const navItems = [
   { id: 'projects', label: 'Projects' },
@@ -22,6 +24,15 @@ function scrollToSection(id) {
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // the bar firms up (more opaque, tighter) once the page leaves the top
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -77,17 +88,23 @@ export default function Navbar() {
   ));
 
   return (
-    <header className="navbar">
+    <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container navbar-inner">
         <a href="#home" className="navbar-logo" onClick={(e) => handleNav(e, 'home')}>
           <Football className="navbar-mark" />
           Giridhar J
+          <span className="navbar-no" aria-hidden="true">10</span>
         </a>
 
         <nav ref={deskRef} className="navbar-links" aria-label="Sections" onMouseLeave={toActive} onBlur={toActive}>
           {links(true)}
           <span className="nav-marker" aria-hidden="true" />
         </nav>
+
+        <a href={contacts.cv.url} download={contacts.cv.download} className="nav-cta">
+          <FileDown size={16} aria-hidden="true" />
+          <span>{contacts.cv.label}</span>
+        </a>
 
         <button
           className="icon-btn mobile-menu-btn"
@@ -97,11 +114,11 @@ export default function Navbar() {
         >
           <span className="burger" aria-hidden="true"><span /><span /></span>
         </button>
-      </div>
 
-      {/* scroll progress: the ball rolls along the touchline as you read */}
-      <div className="nav-progress" aria-hidden="true">
-        <div className="nav-runner"><Football className="nav-ball" /></div>
+        {/* scroll progress: the ball rolls along the bar's bottom edge as you read */}
+        <div className="nav-progress" aria-hidden="true">
+          <div className="nav-runner"><Football className="nav-ball" /></div>
+        </div>
       </div>
 
       <nav className="mobile-menu" aria-label="Sections" data-open={mobileOpen} inert={!mobileOpen}>

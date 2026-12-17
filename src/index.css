@@ -106,56 +106,114 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border: 2px solid currentColor; border-radius: 2px;
 }
 
-/* ── Navbar ── */
+/* ── Navbar: a floating glass bar over the floodlit pitch; total height stays 64px (sticky offsets rely on it) ── */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--ink);
-  border-bottom: 2px solid var(--white);
+  height: 64px;
+  padding-top: 8px;
 }
 .navbar-inner {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  min-height: 64px;
+  gap: 1.5rem;
+  height: 52px;
+  max-width: calc(1240px - 2 * var(--gutter));
+  width: calc(100% - 2 * var(--gutter));
+  padding: 0 0.4rem 0 1rem;
+  border: 1px solid rgba(116, 172, 223, 0.28);
+  border-radius: 999px;
+  background: rgba(10, 22, 48, 0.55);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  transition: background-color 0.3s, border-color 0.3s;
 }
+.navbar.is-scrolled .navbar-inner { background: rgba(5, 11, 26, 0.82); border-color: rgba(116, 172, 223, 0.45); }
 .navbar-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.6rem;
+  min-height: 44px;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   text-transform: uppercase;
   text-decoration: none;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
-.navbar-mark { width: 34px; height: 34px; flex: none; }
-.navbar-links { position: relative; display: flex; gap: 1.75rem; }
+.navbar-mark { width: 30px; height: 30px; flex: none; }
+.navbar-no {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: var(--sky);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+/* links sit in a recessed track; one sky pill slides behind the current or hovered link */
+.navbar-links {
+  position: relative;
+  display: flex;
+  gap: 0.15rem;
+  margin-left: auto;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
 .navbar-links a, .mobile-menu a {
-  font-size: 0.95rem;
+  position: relative;
+  z-index: 1;
+  font-size: 0.92rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--chalk-2);
-  transition: color 0.2s;
+  transition: color 0.25s;
 }
-.navbar-links a { padding: 0.4rem 0; }
-.navbar-links a:hover, .navbar-links a:focus-visible, .navbar-links a[aria-current] { color: var(--white); }
-/* one chalk bar that slides between links */
+.navbar-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.9rem; border-radius: 999px; }
+.navbar-links a:hover, .navbar-links a:focus-visible { color: var(--white); }
+.navbar-links.has-marker a[aria-current] { color: var(--ink); font-weight: 600; }
+.navbar-links.has-marker:hover a[aria-current]:not(:hover) { color: var(--white); font-weight: 500; }
+.navbar-links.has-marker:hover a:hover { color: var(--ink); }
 .nav-marker {
   position: absolute;
   left: 0;
-  bottom: -2px;
+  top: 4px;
+  bottom: 4px;
   width: var(--mw, 0);
-  height: 3px;
-  background: var(--white);
+  border-radius: 999px;
+  background: var(--sky);
   transform: translateX(var(--mx, 0));
   opacity: 0;
   pointer-events: none;
 }
 .navbar-links.has-marker .nav-marker { opacity: 1; }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, translate 0.15s ease-out, scale 0.1s ease-out;
+}
+.nav-cta:hover, .nav-cta:focus-visible { background: var(--gold); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav-cta:hover { translate: 0 -1px; }
+  .nav-cta:active { translate: 0; scale: 0.97; }
+}
 
 .mobile-menu-btn { display: none; }
 .burger { position: relative; display: block; width: 20px; height: 12px; }
@@ -178,6 +236,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-top: 1px solid var(--line);
 }
 .mobile-menu a { padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+.mobile-menu a:last-child { border-bottom: 0; }
 .mobile-menu a[aria-current] { color: var(--white); font-weight: 700; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -650,20 +709,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ── Responsive ── */
 @media (max-width: 1024px) {
   .team-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .navbar-links { gap: 1.1rem; }
+  .navbar-links a { padding: 0 0.6rem; }
 }
 
 @media (max-width: 900px) {
   .navbar-links { display: none; }
-  .mobile-menu-btn { display: inline-grid; }
+  .nav-cta { margin-left: auto; }
+}
+/* phones: the CV sits in the phone bar, so the top bar keeps just the name and the menu */
+@media (max-width: 560px) {
+  .nav-cta { display: none; }
+  .mobile-menu-btn { margin-left: auto; }
+}
+@media (max-width: 900px) {
+  .mobile-menu-btn { display: inline-grid; border-radius: 999px; border-width: 1px; border-color: rgba(116, 172, 223, 0.45); }
   .mobile-menu {
     display: flex;
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--ink);
-    border-bottom: 2px solid var(--white);
+    top: calc(100% + 6px);
+    left: var(--gutter);
+    right: var(--gutter);
+    border: 1px solid rgba(116, 172, 223, 0.45);
+    border-radius: 20px;
+    background: rgba(5, 11, 26, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 0.25rem 1.25rem 0.5rem;
     clip-path: inset(0 0 100% 0);
     visibility: hidden;
     transition: clip-path 0.35s var(--ease-out), visibility 0s 0.35s;
@@ -798,8 +869,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .nav-progress {
     display: block;
     position: absolute;
-    left: 0;
-    right: 0;
+    left: 1.5rem;
+    right: 1.5rem;
     bottom: -7px;
     height: 14px;
     overflow: hidden;

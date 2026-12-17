@@ -36,14 +36,14 @@ export default function Football({ className = '', size }) {
         <clipPath id={clip}><circle r="47" /></clipPath>
       </defs>
       <circle r="47" fill="#fff" />
-      <g clipPath={`url(#${clip})`} fill="#052a17" stroke="#052a17" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+      <g clipPath={`url(#${clip})`} fill="#050b1a" stroke="#050b1a" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
         <polygon points={centre} />
         {edges.map(({ a, points }) => <polygon key={a} points={points} />)}
         {[...seams, ...seams2].map(([x1, y1, x2, y2], i) => (
           <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} fill="none" />
         ))}
       </g>
-      <circle r="47" fill="none" stroke="#052a17" strokeWidth="3" />
+      <circle r="47" fill="none" stroke="#050b1a" strokeWidth="3" />
     </svg>
   );
 }
