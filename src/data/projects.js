@@ -5,25 +5,27 @@ export const projectsData = [
     category: 'AI & ML',
     tags: [
       'Python',
+      'Flask',
       'React',
-      'Node.js',
-      'OCR',
-      'NLP'
+      'TypeScript',
+      'MongoDB',
+      'Ollama',
+      'Ethereum'
     ],
-    description: 'A digital document repository where users can upload PDFs or images such as bills or government notices. The system extracts text, identifies document type, translates it, and generates a concise summary.',
+    description: 'An AI-powered personal document vault, as a web app and an iOS app. Every upload is scanned for malware with VirusTotal, fingerprinted with SHA-256, compressed and encrypted with AES-256-GCM, and its fingerprint is registered on the Ethereum Sepolia network for integrity checks. EasyOCR (English, Hindi, Marathi) and a local Qwen 2.5 14B model through Ollama then classify the document, pull out dates, amounts and payment links, and write a summary, risk analysis and required actions, with email alerts for bills.',
     github: 'https://github.com/Giridhar-J-28/SafeKeep.git',
     stats: [
       {
-        label: 'Status',
-        value: 'Complete'
+        label: 'Encryption',
+        value: 'AES-256'
       },
       {
-        label: 'Input',
-        value: 'OCR'
+        label: 'Model',
+        value: 'Qwen 14B'
       },
       {
-        label: 'Output',
-        value: 'Summary'
+        label: 'Integrity',
+        value: 'Ethereum'
       }
     ]
   },
@@ -35,22 +37,23 @@ export const projectsData = [
       'scikit-learn',
       'Pandas',
       'NumPy',
-      'NLP'
+      'NLP',
+      'FastAPI'
     ],
-    description: 'A machine learning-based recommendation engine that suggests movies using content-based filtering. Includes data preprocessing, feature extraction, and similarity modeling to generate personalized recommendations from real-world datasets.',
+    description: 'A content-based movie recommender built on the TMDB dataset. It combines genres, keywords, cast, crew and plot overview into NLP features and matches films by cosine similarity, so asking for Avatar returns Guardians of the Galaxy, Interstellar, Star Wars, John Carter and The Matrix. Usable from the command line or through a FastAPI service.',
     github: 'https://github.com/Giridhar-J-28/Movie-Recommendation-System-',
     stats: [
       {
-        label: 'Filtering',
-        value: 'Content'
+        label: 'Dataset',
+        value: 'TMDB'
       },
       {
-        label: 'Domain',
-        value: 'Movies'
+        label: 'Matching',
+        value: 'Cosine'
       },
       {
-        label: 'Library',
-        value: 'sklearn'
+        label: 'API',
+        value: 'FastAPI'
       }
     ]
   },

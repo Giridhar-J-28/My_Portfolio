@@ -2,7 +2,6 @@ import { projectsData } from '../data/projects';
 
 const byTitle = (t) => projectsData.find((p) => p.title === t);
 const no = (t) => String(projectsData.indexOf(byTitle(t)) + 1).padStart(2, '0');
-const safekeepSteps = ['Extract the text', 'Identify the document', 'Translate it', 'Summarise it'];
 
 function ProjectFace({ title, note }) {
   const { category, stats } = byTitle(title);
@@ -18,11 +17,7 @@ function ProjectFace({ title, note }) {
           <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
         ))}
       </dl>
-      {title === 'Safekeep' ? (
-        <ol className="deck-list">
-          {safekeepSteps.map((s, i) => <li key={s}><span>{i + 1}</span>{s}</li>)}
-        </ol>
-      ) : note && <p className="deck-note">{note}</p>}
+      {note && <p className="deck-note">{note}</p>}
     </>
   );
 }

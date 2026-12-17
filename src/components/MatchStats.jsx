@@ -7,14 +7,14 @@ import CountUp from './CountUp';
 // One stat per project, in team-sheet order, each taken from the project's own write-up; `note` goes on its deck card.
 const stats = [
   { tag: 'Squad', value: String(projectsData.length), label: `projects built, ${projectsData.filter((p) => p.github).length} with their code on GitHub` },
-  { project: 'Safekeep', value: '4', label: 'steps in Safekeep: extract the text, identify the document, translate it, summarise it' },
-  { project: 'Recommendation System', value: 'Content', label: 'based filtering: movie recommendations from real-world datasets with scikit-learn', note: 'Preprocessing, feature extraction and similarity modelling.' },
+  { project: 'Safekeep', value: 'AES-256', label: 'encryption on every document: Safekeep scans it for malware, fingerprints it on Ethereum and reads it with a local Qwen 2.5 14B model', note: 'OCR in English, Hindi and Marathi; bills, dates and deadlines pulled out automatically.' },
+  { project: 'Recommendation System', value: '5', label: 'signals per film (genres, keywords, cast, crew, plot) matched by cosine similarity on the TMDB dataset, served through a FastAPI API', note: 'Type Avatar, get Interstellar, Star Wars and The Matrix back.' },
   { project: 'Rice Type Classification', value: '98.75%', label: 'test accuracy: rice type classifier, PyTorch, 18,000+ samples', note: 'Binary classifier in PyTorch, BCE loss and Adam.' },
   { project: 'Animal Face Classification', value: '94.6%', label: 'test accuracy: animal face CNN on AFHQ, three classes', note: 'Three-block CNN: cat, dog or wild.' },
   { project: 'Byte Bistro RAG', value: '97.9%', label: 'answers correct: Byte Bistro RAG, scored on 47 test questions, fully offline', note: 'Prompt changes measured, not guessed: 91.5% to 97.9%.' },
-  { project: 'n8n Weather Bot', value: '8°C', label: 'coat threshold: an n8n workflow checks the Leeds weather every morning and messages my phone on Telegram', note: 'Triggers, REST APIs, expressions and credentials.' },
-  { project: 'CV Tailoring Bot', value: '8B', label: 'parameter Qwen3 model, run locally: scores each job out of 10 and drafts a cover letter, my CV never leaves my machine', note: 'Job ad in on Telegram, match score and cover letter out.' },
-  { project: 'Ubuntu Home Server', value: '3000', label: 'port: a home Ubuntu server on CasaOS, serving the site from Docker containers', note: 'Services isolated in Docker, managed through CasaOS.' },
+  { project: 'n8n Weather Bot', value: '8:00', label: 'every morning, hands-free: a self-hosted n8n workflow pulls live Leeds weather and tells me on Telegram if I need a coat', note: 'Live Open-Meteo data, a below-8°C branch, a Telegram message.' },
+  { project: 'CV Tailoring Bot', value: '0', label: 'cloud AI calls: Qwen3 8B runs on my own Mac, scores each job out of 10 and drafts a 120–160 word cover letter from facts in my CV only', note: 'Send a job link on Telegram; get the match score, gaps and keywords back.' },
+  { project: 'Ubuntu Home Server', value: 'Docker', label: 'isolation for every service: a self-hosted Ubuntu server on CasaOS that serves this portfolio across my home network', note: 'Each service in its own container, managed through CasaOS.' },
 ].map((s) => ({ ...s, tag: s.tag ?? s.project }));
 
 // Pinned while you scroll: one real number at a time, like the stadium board changing.
