@@ -975,9 +975,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   gap: 0.6rem;
   padding: 1.25rem 1.4rem 1.5rem;
   border: 1px solid var(--line);
-  border-top: 3px solid var(--sky);
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(116, 172, 223, 0.1), rgba(116, 172, 223, 0) 70%);
+  background: linear-gradient(180deg, rgba(116, 172, 223, 0.12), rgba(116, 172, 223, 0) 70%);
 }
 .pin-tag {
   align-self: flex-start;
@@ -997,13 +996,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: clamp(4rem, 9vw, 7rem);
   line-height: 0.9;
 }
-/* gradient on the number only, so the ghost copy behind it stays an outline */
-.pin-num {
-  background: linear-gradient(180deg, var(--white) 35%, var(--sky));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.pin-num { color: var(--white); }
 .pin-label { max-width: 34ch; font-size: 1.1rem; color: var(--chalk-2); }
 .pin-ticks { display: none; }
 
@@ -1157,10 +1150,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .deck-card {
     grid-area: 1 / 1;
     padding: 1.25rem 1.25rem 1.4rem;
-    background: var(--white);
+    /* sky band painted into the background, so it follows the rounded corners */
+    background: linear-gradient(var(--sky) 0 6px, var(--white) 6px);
     color: var(--ink);
     border-radius: 14px;
-    border-top: 6px solid var(--sky);
     align-self: center;
     transform-origin: 0 50%;
     transition: transform 0.7s var(--ease-out), opacity 0.45s var(--ease-out);
