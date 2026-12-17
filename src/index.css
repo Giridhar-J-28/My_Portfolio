@@ -13,16 +13,18 @@
   src: url('/fonts/archivo-latin.woff2') format('woff2');
 }
 
-/* ── Pitch tokens: green floods everything, white is the only relief ── */
+/* ── Night-match tokens: a floodlit navy pitch, Albiceleste sky blue and a gold trophy accent ── */
 :root {
-  --ink: #052a17;          /* deepest green: text on white, scoreboard */
-  --pitch: #0b4d2c;        /* ground */
-  --stripe: #0e5733;       /* alternate mown stripe */
-  --pitch-hi: #13683e;     /* raised green surface */
+  --ink: #050b1a;          /* deepest navy: text on white, scoreboard */
+  --pitch: #0a1630;        /* ground */
+  --stripe: #0c1b3a;       /* alternate mown stripe */
+  --pitch-hi: #17306a;     /* raised surface */
   --white: #ffffff;
-  --chalk-2: rgba(255, 255, 255, 0.78);  /* secondary text on green */
-  --line: rgba(255, 255, 255, 0.3);      /* hairline rule */
-  --ink-2: rgba(5, 42, 23, 0.74);        /* secondary text on white */
+  --sky: #74acdf;          /* Argentina sky blue */
+  --gold: #f2c14e;         /* trophy gold, used sparingly */
+  --chalk-2: rgba(255, 255, 255, 0.76);  /* secondary text on navy */
+  --line: rgba(255, 255, 255, 0.22);     /* hairline rule */
+  --ink-2: rgba(5, 11, 26, 0.74);        /* secondary text on white */
 
   --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --text: 'Archivo', system-ui, sans-serif;
@@ -31,7 +33,8 @@
   --section: clamp(4.5rem, 10vw, 8rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   /* mown stripes: depth from two flat greens, never shadow */
-  --mown: repeating-linear-gradient(90deg, var(--pitch) 0 clamp(80px, 12vw, 160px), var(--stripe) 0 clamp(160px, 24vw, 320px)) var(--pitch);
+  --mown: radial-gradient(90% 520px at 50% 0, rgba(116, 172, 223, 0.16), transparent 70%),
+    repeating-linear-gradient(90deg, var(--pitch) 0 clamp(80px, 12vw, 160px), var(--stripe) 0 clamp(160px, 24vw, 320px)) var(--pitch);
 
   color-scheme: dark;
   accent-color: var(--white);
@@ -61,7 +64,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 ul, ol { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -265,7 +268,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   /* sized to the cell so the longest score (98.75%) never spills */
   font-size: min(4.25rem, 30cqi);
   line-height: 1;
+  color: var(--sky);
 }
+.hero-line + .hero-line { color: var(--sky); }
 .contact-col {
   display: flex;
   flex-direction: column;
@@ -284,9 +289,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 /* the visitor's own player card, issued in ink on the white column */
 .me-card {
+  position: relative;
+  overflow: hidden;
   margin-top: auto;
   padding: 1rem 1.1rem 0;
-  background: var(--ink);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(116, 172, 223, 0.13) 34px 68px),
+    var(--ink);
   color: var(--white);
   border-radius: 2px;
 }
@@ -308,6 +317,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-weight: 800;
   font-size: 1.2rem;
 }
+.me-shirt {
+  position: absolute;
+  right: 1.1rem;
+  top: 3.35rem;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 4rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--sky);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.me-top, .me-name, .me-stats { position: relative; }
 .me-pos { font-size: 0.8rem; font-weight: 600; color: var(--chalk-2); }
 .me-name {
   font-family: var(--display);
@@ -317,11 +340,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-transform: uppercase;
   margin: 0.8rem 0;
 }
-.me-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 -1.1rem; border-top: 1px solid var(--line); }
-.me-stats > div { padding: 0.6rem 1.1rem 0.7rem; min-width: 0; }
+.me-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 -1.1rem; border-top: 1px solid var(--line); }
+.me-stats > div { padding: 0.6rem 0.7rem 0.7rem; min-width: 0; }
+.me-stats > div:first-child { padding-left: 1.1rem; }
 .me-stats > div + div { border-left: 1px solid var(--line); }
 .me-stats dt { font-size: 0.72rem; color: var(--chalk-2); }
-.me-stats dd { font-family: var(--display); font-weight: 800; font-size: 1.35rem; line-height: 1.1; white-space: nowrap; }
+.me-stats dd { font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-height: 1.1; white-space: nowrap; }
 .contact-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .contact-buttons-stack { flex-direction: column; }
 .contact-col .btn { justify-content: flex-start; }
@@ -568,7 +592,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: grid;
   place-items: center;
   padding: var(--gutter);
-  background: rgba(5, 42, 23, 0.85);
+  background: rgba(5, 11, 26, 0.85);
 }
 .cert-modal {
   display: flex;
@@ -705,21 +729,34 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .scoreboard { animation: rise-in 0.55s var(--ease-out) 260ms both; }
 
   .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-table, .roles-table, .ticket, .footer-grid) {
-    transition: opacity 0.45s var(--ease-out), translate 0.45s var(--ease-out);
+    transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
+    transform-origin: 50% 100%;
   }
   .motion-ok :is(.section-head, .player-card, .about-grid > *, .skill-table, .roles-table, .ticket, .footer-grid):not(.is-in) {
     opacity: 0;
-    translate: 0 18px;
+    transform: perspective(1000px) rotateX(28deg) translateY(48px) scale(0.94);
   }
 
   /* trading-card lift: the face moves, the list item keeps the pointer */
   @media (hover: hover) {
     .player-card:hover .player-face {
-      transform: translateY(-6px) rotate(-0.8deg);
-      transition-duration: 0.2s, 0.25s;
+      transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+      transition-duration: 0.2s, 0.12s;
       transition-timing-function: var(--ease-out);
     }
+    .player-face { position: relative; }
+    .player-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 0%), rgba(116, 172, 223, 0.28), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .player-card:hover .player-face::after { opacity: 1; }
     .btn:hover { translate: 0 -2px; }
   }
   .btn:active { translate: 0 0; scale: 0.98; }
@@ -733,19 +770,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* ── Football moments ── */
-.kickoff, .nav-progress, .card-ball { display: none; }
+.nav-progress, .card-ball { display: none; }
 
-/* kick-off: the ball rolls in along the bottom touchline and stops by the centre circle */
-@media (min-width: 1100px) {
-  .kickoff {
-    display: block;
-    position: absolute;
-    right: 4.5rem;
-    bottom: 0.6rem;
-    width: 36px;
-    height: 36px;
-  }
+/* ── 3D: the hero ball (WebGL), drag to spin; it sits in the centre circle ── */
+.hero-ball {
+  position: absolute;
+  right: clamp(0.5rem, 2vw, 2rem);
+  top: 58%;
+  translate: 0 -50%;
+  width: clamp(200px, 21vw, 300px);
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
 }
+.hero-ball.is-dragging { cursor: grabbing; }
+.hero-name, .hero-role, .scoreboard { z-index: 1; }
+@media (max-width: 899px) {
+  .hero-ball { position: relative; right: auto; top: auto; translate: none; align-self: center; width: min(260px, 70vw); margin: -1rem 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ball { animation: ball-drop 1.2s cubic-bezier(0.3, 1.4, 0.5, 1) 0.2s both; }
+}
+@keyframes ball-drop { from { opacity: 0; transform: translateY(-40%) scale(0.6); } to { opacity: 1; transform: none; } }
 
 /* scroll progress, where scroll-driven animation is supported */
 @supports (animation-timeline: scroll()) {
@@ -780,7 +826,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .goal-ball, .goal-net { transform-box: fill-box; transform-origin: center; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .kickoff { animation: kick-off 1.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.45s both; }
 
   .motion-ok .goal:not(.is-scored) .goal-ball { opacity: 0; }
   .goal.is-scored .goal-ball { animation: score 1.1s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
@@ -801,10 +846,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
 }
 
-@keyframes kick-off {
-  from { transform: translateX(-90vw) rotate(-1440deg); }
-  to { transform: none; }
-}
 @keyframes score {
   0% { transform: translate(140px, 0) rotate(0); opacity: 0; }
   10% { opacity: 1; }
@@ -900,7 +941,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     .motion-ok .pitch {
       min-height: calc(100svh - 64px - clamp(2rem, 5vw, 4rem) - 2rem);
       transform-origin: 50% 30%;
-      transform: scale(calc(1 - 0.08 * var(--p, 0)));
+      transform: perspective(1400px) rotateX(calc(22deg * var(--p, 0))) scale(calc(1 - 0.1 * var(--p, 0)));
       opacity: calc(1 - 0.7 * var(--p, 0));
     }
     .motion-ok main > section:not(.hero) { position: relative; z-index: 1; background: var(--mown); }
@@ -986,7 +1027,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     display: flex;
     gap: 0.9rem;
     padding: 0.5rem 0;
-    border-bottom: 1px solid rgba(5, 42, 23, 0.18);
+    border-bottom: 1px solid rgba(5, 11, 26, 0.18);
     font-weight: 500;
   }
   .deck-list li:last-child { border-bottom: 0; }

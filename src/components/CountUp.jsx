@@ -27,8 +27,12 @@ export default function CountUp({ value, delay = 0, duration = 900 }) {
         raf = requestAnimationFrame(tick);
       }, delay);
     }, { threshold: 0.6 });
-    observer.observe(ref.current);
-    return () => { observer.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf); };
+    // wait for the loader to lift, so the count runs where the visitor can see it
+    const el = ref.current;
+    const start = () => observer.observe(el);
+    if (document.documentElement.classList.contains('is-loading')) window.addEventListener('app:ready', start, { once: true });
+    else observer.observe(el);
+    return () => { window.removeEventListener('app:ready', start); observer.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf); };
   }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!match || shown === null) return <span ref={ref}>{value}</span>;

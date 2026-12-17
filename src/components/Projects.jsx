@@ -47,6 +47,17 @@ function useSideways(sectionRef, trackRef) {
   }, [sectionRef, trackRef]);
 }
 
+// Hover tilt: the card leans toward the pointer and a sheen follows it (CSS reads the variables, only on hover).
+function tilt(e) {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  el.style.setProperty('--ry', `${((x - 0.5) * 12).toFixed(2)}deg`);
+  el.style.setProperty('--rx', `${((0.5 - y) * 10).toFixed(2)}deg`);
+  el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+  el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+}
+
 export default function Projects() {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
@@ -64,7 +75,7 @@ export default function Projects() {
           <ol ref={trackRef} className="team-sheet">
             {projectsData.map(({ title, category, tags, description, github, stats }, i) => (
               <li key={title} className="player-card">
-                <div className="player-face">
+                <div className="player-face" onPointerMove={tilt}>
                   <div className="player-top">
                     <span className="squad-no" aria-hidden="true">
                       {String(i + 1).padStart(2, '0')}

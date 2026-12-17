@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import ContactButtons from './ContactButtons';
 import useScrollProgress from '../hooks/useScrollProgress';
 import CountUp from './CountUp';
-import Football from './Football';
+import Ball3D from './Ball3D';
 import { projectsData } from '../data/projects';
 
 const score = [
@@ -31,7 +31,7 @@ export default function Hero() {
               </p>
             </div>
 
-            <Football className="kickoff" />
+            <Ball3D className="hero-ball" />
 
             <dl className="scoreboard">
               {score.map(({ value, label }, i) => (
@@ -49,6 +49,7 @@ export default function Hero() {
             <article className="me-card" aria-label="Player card: Giridhar Jambunathan">
               <div className="me-top">
                 <span className="me-badge" aria-hidden="true">GJ</span>
+                <span className="me-shirt" aria-hidden="true">10</span>
                 <span className="me-pos">AI/ML engineer</span>
               </div>
               <h3 className="me-name">Giridhar J.</h3>
@@ -56,6 +57,7 @@ export default function Hero() {
                 <div><dt>Club</dt><dd>Leeds</dd></div>
                 <div><dt>Stack</dt><dd>PyTorch</dd></div>
                 <div><dt>Status</dt><dd>Open</dd></div>
+                <div><dt>Idol</dt><dd>Messi</dd></div>
               </dl>
             </article>
           </aside>
