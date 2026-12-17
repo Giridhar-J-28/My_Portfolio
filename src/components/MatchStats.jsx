@@ -7,7 +7,7 @@ import CountUp from './CountUp';
 // One stat per project, in team-sheet order, each taken from the project's own write-up; `note` goes on its deck card.
 const stats = [
   { tag: 'Squad', value: String(projectsData.length), label: `projects built, ${projectsData.filter((p) => p.github).length} with their code on GitHub` },
-  { project: 'Safekeep', value: 'AES-256', label: 'encryption on every document: Safekeep scans it for malware, fingerprints it on Ethereum and reads it with a local Qwen 2.5 14B model', note: 'OCR in English, Hindi and Marathi; bills, dates and deadlines pulled out automatically.' },
+  { project: 'Safekeep', value: '14B', label: 'parameter Qwen 2.5 model, run locally: Safekeep reads every bill or notice you upload, classifies it, pulls out dates, amounts and deadlines, and tells you what to do next', note: 'OCR in English, Hindi and Marathi; every file encrypted and fingerprinted on Ethereum.' },
   { project: 'Recommendation System', value: '5', label: 'signals per film (genres, keywords, cast, crew, plot) matched by cosine similarity on the TMDB dataset, served through a FastAPI API', note: 'Type Avatar, get Interstellar, Star Wars and The Matrix back.' },
   { project: 'Rice Type Classification', value: '98.75%', label: 'test accuracy: rice type classifier, PyTorch, 18,000+ samples', note: 'Binary classifier in PyTorch, BCE loss and Adam.' },
   { project: 'Animal Face Classification', value: '94.6%', label: 'test accuracy: animal face CNN on AFHQ, three classes', note: 'Three-block CNN: cat, dog or wild.' },

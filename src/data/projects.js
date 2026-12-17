@@ -16,12 +16,12 @@ export const projectsData = [
     github: 'https://github.com/Giridhar-J-28/SafeKeep.git',
     stats: [
       {
-        label: 'Encryption',
-        value: 'AES-256'
-      },
-      {
         label: 'Model',
         value: 'Qwen 14B'
+      },
+      {
+        label: 'OCR',
+        value: '3 langs'
       },
       {
         label: 'Integrity',
