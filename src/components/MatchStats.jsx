@@ -12,8 +12,8 @@ const stats = [
   { project: 'Rice Type Classification', value: '98.75%', label: 'test accuracy: rice type classifier, PyTorch, 18,000+ samples', note: 'Binary classifier in PyTorch, BCE loss and Adam.' },
   { project: 'Animal Face Classification', value: '94.6%', label: 'test accuracy: animal face CNN on AFHQ, three classes', note: 'Three-block CNN: cat, dog or wild.' },
   { project: 'Byte Bistro RAG', value: '97.9%', label: 'answers correct: Byte Bistro RAG, scored on 47 test questions, fully offline', note: 'Prompt changes measured, not guessed: 91.5% to 97.9%.' },
-  { project: 'n8n Weather Bot', value: '8:00', label: 'every morning, hands-free: a self-hosted n8n workflow pulls live Leeds weather and tells me on Telegram if I need a coat', note: 'Live Open-Meteo data, a below-8°C branch, a Telegram message.' },
-  { project: 'CV Tailoring Bot', value: '0', label: 'cloud AI calls: Qwen3 8B runs on my own Mac, scores each job out of 10 and drafts a 120–160 word cover letter from facts in my CV only', note: 'Send a job link on Telegram; get the match score, gaps and keywords back.' },
+  { project: 'n8n Weather Bot', value: 'n8n', label: 'workflow, self-hosted: every morning at 8:00 it pulls live Leeds weather and tells me on Telegram if I need a coat', note: 'Live Open-Meteo data, a below-8°C branch, a Telegram message.' },
+  { project: 'CV Tailoring Bot', value: 'n8n', label: 'workflow with Qwen3 8B running on my own Mac: scores each job out of 10 and drafts a 120–160 word cover letter, with no cloud AI calls', note: 'Send a job link on Telegram; get the match score, gaps and keywords back.' },
   { project: 'Ubuntu Home Server', value: 'Docker', label: 'isolation for every service: a self-hosted Ubuntu server on CasaOS that serves this portfolio across my home network', note: 'Each service in its own container, managed through CasaOS.' },
 ].map((s) => ({ ...s, tag: s.tag ?? s.project }));
 
